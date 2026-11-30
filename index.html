@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v7 -->
+<!-- v8 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -1274,7 +1274,6 @@ function drawDay(k) {
   if (!_map) {
     _map = L.map('leafmap', { zoomControl: true, attributionControl: true });
     const SRC = [
-      ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', '&copy; OpenStreetMap, &copy; CARTO'],
       ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', '&copy; Esri'],
       ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap']
     ];
@@ -1282,7 +1281,7 @@ function drawDay(k) {
     function useTiles(i) {
       if (tl) _map.removeLayer(tl);
       let err = 0, ok = 0;
-      tl = L.tileLayer(SRC[i][0], { maxZoom: 18, subdomains: 'abcd', detectRetina: true, attribution: SRC[i][1] });
+      tl = L.tileLayer(SRC[i][0], { maxZoom: 18, attribution: SRC[i][1] });
       tl.on('tileload', () => { ok++; });
       tl.on('tileerror', () => {
         err++;
