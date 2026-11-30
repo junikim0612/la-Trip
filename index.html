@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta name="apple-mobile-web-app-title" content="LA 여행">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#FBF8F4">
@@ -11,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v6 -->
+<!-- v7 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -1271,19 +1274,21 @@ function drawDay(k) {
   if (!_map) {
     _map = L.map('leafmap', { zoomControl: true, attributionControl: true });
     const SRC = [
-      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap'],
-      ['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', '&copy; OpenStreetMap, &copy; CARTO'],
-      ['https://tile.opentopomap.org/{z}/{x}/{y}.png', '&copy; OpenTopoMap']
+      ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', '&copy; OpenStreetMap, &copy; CARTO'],
+      ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', '&copy; Esri'],
+      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap']
     ];
     let si = 0, tl = null;
     function useTiles(i) {
       if (tl) _map.removeLayer(tl);
-      let err = 0;
-      tl = L.tileLayer(SRC[i][0], { maxZoom: 18, attribution: SRC[i][1] });
+      let err = 0, ok = 0;
+      tl = L.tileLayer(SRC[i][0], { maxZoom: 18, subdomains: 'abcd', detectRetina: true, attribution: SRC[i][1] });
+      tl.on('tileload', () => { ok++; });
       tl.on('tileerror', () => {
         err++;
-        if (err > 4 && i + 1 < SRC.length) { err = -9999; useTiles(i + 1); }
-        else if (err > 4) { const n = document.getElementById('mapnote'); if (n) n.style.display = 'block'; }
+        if (ok > 0) return;
+        if (err > 6 && i + 1 < SRC.length) { err = -9999; useTiles(i + 1); }
+        else if (err > 6) { const n = document.getElementById('mapnote'); if (n) n.style.display = 'block'; }
       });
       tl.addTo(_map);
     }
