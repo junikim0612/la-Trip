@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v11 -->
+<!-- v12 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -552,6 +552,20 @@ body.lb-open { overflow: hidden; }
   html { scroll-behavior: auto; }
 }
 
+.books { display:grid !important; grid-template-columns:1fr 1fr; gap:8px !important; }
+.books .book { padding:12px 12px 13px !important; border-radius:16px !important; margin:0 !important; }
+.bk-row { flex-direction:column; align-items:flex-start !important; gap:6px !important; }
+.bk-row .book-kind { font-size:10.5px; padding:2px 8px; }
+.bk-row .book-name { font-size:14px !important; line-height:1.25; min-height:2.5em; white-space:normal !important; letter-spacing:-.3px; }
+.bk-when { margin-top:8px !important; font-size:12.5px !important; line-height:1.5; }
+.bk-when b { display:block; font-weight:600; }
+.bk-when s { text-decoration:none; color:#A3A0B5; font-size:10.5px; font-weight:600; display:inline-block; width:30px; }
+.bk-note { font-size:11px !important; margin-top:6px !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.to-top, .to-map { width:40px !important; height:40px !important; right:14px !important; }
+.to-map { background:rgba(255,255,255,.92) !important; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+main { padding-bottom:70px; }
+.intro-btn { min-width:136px !important; min-height:42px !important; padding:11px 24px !important; font-size:12px !important; letter-spacing:4px !important; text-indent:4px !important; }
+
 .hero .mesh { left:0 !important; right:auto !important; width:100% !important; height:100% !important; top:0 !important; }
 
 #intro { background:#140b26 url(images/hero.jpg) center 35%/cover no-repeat !important; }
@@ -738,23 +752,23 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
     <section class="books">
       <div class="book">
         <div class="bk-row"><span class="book-kind">숙소</span><span class="book-name">Aventura Hotel</span></div>
-        <div class="bk-when">3/5 (금) 15:00<i>→</i>3/8 (월) 오전</div>
+        <div class="bk-when"><b><s>IN</s>3/5 (금) 15:00</b><b><s>OUT</s>3/8 (월) 11:00</b></div>
         <div class="bk-note">한인타운 / 3박 / 무료 주차</div>
       </div>
       <div class="book">
         <div class="bk-row"><span class="book-kind">숙소</span><span class="book-name">Sheraton Gateway LAX</span></div>
-        <div class="bk-when">3/8 (월) 19:30<i>→</i>3/9 (화) 06:30</div>
+        <div class="bk-when"><b><s>IN</s>3/8 (월) 19:30</b><b><s>OUT</s>3/9 (화) 06:30</b></div>
         <div class="bk-note">공항 앞 / 1박 / 무료 셔틀</div>
       </div>
       <div class="book">
         <div class="bk-row"><span class="book-kind">렌터카</span><span class="book-name">LAX 픽업 / 반납</span></div>
-        <div class="bk-when">3/7 (일) 09:00<i>→</i>3/9 (화) 07:00</div>
-        <div class="bk-note">여권 / 국내면허증 / 국제면허증 / 본인 명의 신용카드</div>
+        <div class="bk-when"><b><s>대여</s>3/7 (일) 09:00</b><b><s>반납</s>3/9 (화) 07:00</b></div>
+        <div class="bk-note">여권 / 국제면허 / 신용카드</div>
       </div>
       <div class="book">
         <div class="bk-row"><span class="book-kind" style="background:#111;color:#E2C48A;border-color:#111">경기</span><span class="book-name">LAFC vs 밴쿠버</span></div>
-        <div class="bk-when">3/6 (토)<i>→</i>19:00 킥오프</div>
-        <div class="bk-note">BMO 스타디움 / 투명 가방만 반입</div>
+        <div class="bk-when"><b><s>날짜</s>3/6 (토)</b><b><s>킥오프</s>19:00</b></div>
+        <div class="bk-note">BMO 스타디움 / 투명 가방</div>
       </div>
     </section>
 
