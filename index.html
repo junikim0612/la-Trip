@@ -14,13 +14,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v16 -->
+<!-- v17 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root {
   color-scheme: light only;
@@ -1203,8 +1202,6 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
 <a href="#" class="to-top" id="toTop" aria-label="맨 위로">↑</a>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script>
 function goDay(id) {
   const el = document.getElementById(id);
@@ -1308,8 +1305,8 @@ function drawDay(k) {
   if (!_map) {
     _map = L.map('leafmap', { zoomControl: true, attributionControl: true });
     const SRC = [
-      ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', '&copy; Esri'],
-      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap']
+      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap'],
+      ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', '&copy; Esri']
     ];
     let si = 0, tl = null;
     function useTiles(i) {
@@ -1325,15 +1322,7 @@ function drawDay(k) {
       });
       tl.addTo(_map);
     }
-    var vec = false;
-    try {
-      var cv = document.createElement('canvas'); var gl = cv.getContext && (cv.getContext('webgl2') || cv.getContext('webgl'));
-      if (L.maplibreGL && window.maplibregl && gl) {
-        L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '&copy; OpenFreeMap &copy; OpenStreetMap' }).addTo(_map);
-        vec = true;
-      }
-    } catch (e) { vec = false; }
-    if (!vec) useTiles(si);
+    useTiles(si);
   }
   if (_layer) { _map.removeLayer(_layer); }
   _layer = L.layerGroup().addTo(_map);
