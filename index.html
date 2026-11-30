@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v15 -->
+<!-- v16 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -1327,7 +1327,8 @@ function drawDay(k) {
     }
     var vec = false;
     try {
-      if (L.maplibreGL && window.maplibregl && maplibregl.supported && maplibregl.supported()) {
+      var cv = document.createElement('canvas'); var gl = cv.getContext && (cv.getContext('webgl2') || cv.getContext('webgl'));
+      if (L.maplibreGL && window.maplibregl && gl) {
         L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '&copy; OpenFreeMap &copy; OpenStreetMap' }).addTo(_map);
         vec = true;
       }
