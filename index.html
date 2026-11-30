@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v5 -->
+<!-- v6 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -549,6 +549,23 @@ body.lb-open { overflow: hidden; }
   html { scroll-behavior: auto; }
 }
 
+#intro { background:#140b26 url(images/hero.jpg) center 35%/cover no-repeat !important; }
+#intro::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(20,10,40,.45) 0%, rgba(20,10,40,0) 30%, rgba(20,10,40,0) 60%, rgba(15,8,30,.7) 100%); }
+#intro .intro-sun, #intro .intro-palm { display:none; }
+.intro-title, .intro-cta { z-index:3 !important; }
+.lb-btns { display:flex; gap:8px; margin-top:14px; }
+.lb-btns .lb-map { flex:1; margin-top:0 !important; text-align:center; }
+.lb-btns .lb-gmap { background:#fff !important; color:var(--navy) !important; border:1px solid var(--line); }
+.lb-btns .lb-blog { background:#03C75A !important; color:#fff !important; }
+.books { gap:10px !important; }
+.book { padding:14px 16px !important; }
+.bk-row { display:flex; align-items:center; gap:8px; }
+.bk-row .book-kind { flex:none; font-size:11px; }
+.bk-row .book-name { font-size:15px; font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bk-when { margin-top:8px; font-size:14px; font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums; }
+.bk-when i { font-style:normal; color:#A3A0B5; margin:0 6px; }
+.bk-note { margin-top:4px; font-size:12px; color:#8A8CA0; line-height:1.5; }
+
 /* ═══════ LA ═══════ */
 .day.d1 { --accent:#F0643F; --deep-a:#FF9A5E; --deep-b:#D9452E; }
 .day.d2 { --accent:#B8955A; --deep-a:#2A2A2A; --deep-b:#0E0E0E; }
@@ -636,6 +653,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
 .lb-map, .book-call { background:var(--coral); box-shadow:none; }
 .mapcard { background:#fff; } .mapx { background:var(--sand); }
 
+
 </style>
 </head>
 <body class="intro-on">
@@ -716,43 +734,24 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
 
     <section class="books">
       <div class="book">
-        <div class="book-top"><span class="book-kind">숙소</span><span class="book-name">Aventura Hotel</span></div>
-        <div class="book-desc">한인타운 / 3박 / 무료 주차</div>
-        <div class="book-grid">
-          <div><div class="k">체크인</div><div class="v">3/5 (금) 15:00</div></div>
-          <div><div class="k">체크아웃</div><div class="v">3/8 (월) 오전</div></div>
-        </div>
-        <div class="book-meta"><span>할리우드, 다운타운, LAFC 경기장 모두 차로 15~20분 거리입니다.</span></div>
+        <div class="bk-row"><span class="book-kind">숙소</span><span class="book-name">Aventura Hotel</span></div>
+        <div class="bk-when">3/5 (금) 15:00<i>→</i>3/8 (월) 오전</div>
+        <div class="bk-note">한인타운 / 3박 / 무료 주차</div>
       </div>
       <div class="book">
-        <div class="book-top"><span class="book-kind">숙소</span><span class="book-name">Sheraton Gateway LAX</span></div>
-        <div class="book-desc">공항 앞 / 1박 / 무료 공항 셔틀</div>
-        <div class="book-grid">
-          <div><div class="k">체크인</div><div class="v">3/8 (월) 19:30</div></div>
-          <div><div class="k">체크아웃</div><div class="v">3/9 (화) 06:30</div></div>
-        </div>
-        <div class="book-meta"><span>귀국 날 아침 공항까지 5분이라 여유 있게 출발할 수 있습니다.</span></div>
+        <div class="bk-row"><span class="book-kind">숙소</span><span class="book-name">Sheraton Gateway LAX</span></div>
+        <div class="bk-when">3/8 (월) 19:30<i>→</i>3/9 (화) 06:30</div>
+        <div class="bk-note">공항 앞 / 1박 / 무료 셔틀</div>
       </div>
       <div class="book">
-        <div class="book-top"><span class="book-kind">렌터카</span><span class="book-name">LAX 픽업 / 반납</span></div>
-        <div class="book-desc">중형 SUV 또는 동급 / 오토 / 우측통행</div>
-        <div class="book-grid">
-          <div><div class="k">대여</div><div class="v">3/7 (일) 09:00</div></div>
-          <div><div class="k">반납</div><div class="v">3/9 (화) 07:00</div></div>
-        </div>
-        <div class="book-meta">
-          <span><b>준비물</b> 여권 / 국내면허증 / 국제운전면허증 / 운전자 명의 실물 신용카드</span>
-          <span><b>주의</b> 차 안에 가방을 보이게 두지 말고 트렁크에 넣기</span>
-        </div>
+        <div class="bk-row"><span class="book-kind">렌터카</span><span class="book-name">LAX 픽업 / 반납</span></div>
+        <div class="bk-when">3/7 (일) 09:00<i>→</i>3/9 (화) 07:00</div>
+        <div class="bk-note">여권 / 국내면허증 / 국제면허증 / 본인 명의 신용카드</div>
       </div>
       <div class="book">
-        <div class="book-top"><span class="book-kind" style="background:#111;color:#E2C48A">경기</span><span class="book-name">LAFC vs 밴쿠버 화이트캡스</span></div>
-        <div class="book-desc">BMO 스타디움 / 2027 MLS 정규시즌 홈경기 / 2장</div>
-        <div class="book-grid">
-          <div><div class="k">날짜</div><div class="v">3/6 (토)</div></div>
-          <div><div class="k">킥오프</div><div class="v">19:00</div></div>
-        </div>
-        <div class="book-meta"><span><b>입장</b> 투명 가방만 반입 가능 / 생수 1병 반입 가능</span><span><b>티켓</b> 단일 경기 판매가 열리면 티켓마스터에서 구매</span></div>
+        <div class="bk-row"><span class="book-kind" style="background:#111;color:#E2C48A;border-color:#111">경기</span><span class="book-name">LAFC vs 밴쿠버</span></div>
+        <div class="bk-when">3/6 (토)<i>→</i>19:00 킥오프</div>
+        <div class="bk-note">BMO 스타디움 / 투명 가방만 반입</div>
       </div>
     </section>
 
@@ -784,7 +783,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip move">이동</span><span class="title">인천공항 제1터미널</span></div>
         <div class="note">에어프레미아 카운터 체크인</div>
-        <div class="shot f-dusk" data-no="01" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Incheon_International_Airport_Terminal_1_Departure.jpg/960px-Incheon_International_Airport_Terminal_1_Departure.jpg|images/01.jpg|images/01.jpeg|images/01.png|01.jpg" data-label="ICN Terminal 1"
+        <div class="shot f-dusk" data-no="01" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Incheon_International_Airport_Terminal_1_Departure.jpg/960px-Incheon_International_Airport_Terminal_1_Departure.jpg|images/01.jpg|images/01.jpeg|images/01.png|01.jpg" data-label="ICN Terminal 1" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD%201%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%97%90%EC%96%B4%ED%94%84%EB%A0%88%EB%AF%B8%EC%95%84"
              data-desc="인천공항 제1여객터미널입니다. 에어프레미아는 T1에서 출발합니다. 미국행은 보안 검색이 한 번 더 있을 수 있어 여유 있게 도착하는 편이 좋습니다."
              data-map="인천국제공항 제1여객터미널"></div>
       </div>
@@ -802,7 +801,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip move">이동</span><span class="title">LAX 도착, 입국심사</span></div>
         <div class="note">ESTA 승인 화면과 귀국 항공권, 숙소 예약 내역을 휴대폰에 저장</div>
         <div class="sub">입국 목적은 Sightseeing, 기간은 5 days</div>
-        <div class="shot f-ocean" data-no="02" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Theme_Building%2C_Los_Angeles_International_Airport%2C_Los_Angeles%2C_California_%2814516663392%29.jpg/960px-The_Theme_Building%2C_Los_Angeles_International_Airport%2C_Los_Angeles%2C_California_%2814516663392%29.jpg|images/02.jpg|images/02.jpeg|images/02.png|02.jpg" data-label="LAX"
+        <div class="shot f-ocean" data-no="02" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Theme_Building%2C_Los_Angeles_International_Airport%2C_Los_Angeles%2C_California_%2814516663392%29.jpg/960px-The_Theme_Building%2C_Los_Angeles_International_Airport%2C_Los_Angeles%2C_California_%2814516663392%29.jpg|images/02.jpg|images/02.jpeg|images/02.png|02.jpg" data-label="LAX" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LAX%20%EC%9E%85%EA%B5%AD%EC%8B%AC%EC%82%AC%20%ED%9B%84%EA%B8%B0"
              data-desc="로스앤젤레스 국제공항입니다. 입국심사 대기가 길 수 있어 한 시간 이상 걸릴 수 있습니다. 공항에서 우버를 타려면 LAX-it 승차장까지 셔틀로 이동해야 합니다."
              data-map="Los Angeles International Airport"></div>
       </div>
@@ -813,7 +812,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip rest">휴식</span><span class="title">아벤투라 호텔 짐 맡기기</span></div>
         <div class="note">체크인 전이라 짐만 먼저 맡기기</div>
         <div class="sub">한인타운 / LAX에서 우버로 약 30분</div>
-        <div class="shot f-coral" data-no="03" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Wilshire_Blvd_in_Koreatown.jpg/960px-Wilshire_Blvd_in_Koreatown.jpg|images/03.jpg|images/03.jpeg|images/03.png|03.jpg" data-label="Aventura Hotel"
+        <div class="shot f-coral" data-no="03" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Wilshire_Blvd_in_Koreatown.jpg/960px-Wilshire_Blvd_in_Koreatown.jpg|images/03.jpg|images/03.jpeg|images/03.png|03.jpg" data-label="Aventura Hotel" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EC%95%84%EB%B2%A4%ED%88%AC%EB%9D%BC%20%ED%98%B8%ED%85%94%20%ED%9B%84%EA%B8%B0"
              data-desc="한인타운에 있는 호텔입니다. 무료 주차가 되고 입구에 보안 요원이 있어 렌터카를 쓰는 일정에 편합니다."
              data-map="Aventura Hotel Los Angeles"></div>
       </div>
@@ -824,7 +823,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip meal">식사</span><span class="title">리틀 도쿄 점심</span></div>
         <div class="note">라멘, 우동, 스시 가게가 모여 있는 일본인 거리</div>
         <div class="sub">다운타운 동쪽</div>
-        <div class="shot f-pink" data-no="04" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Japanese_Village_Plaza_Little_Tokyo_%2819948787091%29.jpg/960px-Japanese_Village_Plaza_Little_Tokyo_%2819948787091%29.jpg|images/04.jpg|images/04.jpeg|images/04.png|04.jpg" data-label="Little Tokyo"
+        <div class="shot f-pink" data-no="04" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Japanese_Village_Plaza_Little_Tokyo_%2819948787091%29.jpg/960px-Japanese_Village_Plaza_Little_Tokyo_%2819948787091%29.jpg|images/04.jpg|images/04.jpeg|images/04.png|04.jpg" data-label="Little Tokyo" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EB%A6%AC%ED%8B%80%EB%8F%84%EC%BF%84%20%ED%9B%84%EA%B8%B0"
              data-desc="미국에서 가장 큰 일본인 거리 중 하나입니다. 라멘집과 디저트 가게가 많아 도착 첫날 가볍게 점심을 먹기 좋습니다."
              data-map="Little Tokyo Los Angeles"></div>
       </div>
@@ -835,7 +834,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">아트 디스트릭트</span></div>
         <div class="note">창고를 개조한 카페와 거리 벽화 산책</div>
         <div class="sub">리틀 도쿄에서 도보 10분</div>
-        <div class="shot f-palm" data-no="05" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Art_District_in_Los_Angeles_2.jpg/960px-Art_District_in_Los_Angeles_2.jpg|images/05.jpg|images/05.jpeg|images/05.png|05.jpg" data-label="Arts District"
+        <div class="shot f-palm" data-no="05" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Art_District_in_Los_Angeles_2.jpg/960px-Art_District_in_Los_Angeles_2.jpg|images/05.jpg|images/05.jpeg|images/05.png|05.jpg" data-label="Arts District" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EC%95%84%ED%8A%B8%EB%94%94%EC%8A%A4%ED%8A%B8%EB%A6%AD%ED%8A%B8%20%ED%9B%84%EA%B8%B0"
              data-desc="오래된 창고를 개조한 카페, 양조장, 갤러리가 모인 동네입니다. 건물 외벽마다 대형 벽화가 있어 사진 찍기 좋습니다."
              data-map="Arts District Los Angeles"></div>
       </div>
@@ -853,7 +852,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip meal">식사</span><span class="title">테슬라 다이너 저녁</span></div>
         <div class="note">버거와 셰이크 / 대형 스크린과 우주선 같은 건물</div>
         <div class="sub">할리우드 / 24시간 영업</div>
-        <div class="shot f-night" data-no="06" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Tesla_Diner_on_Connor_Caine.jpg/960px-Tesla_Diner_on_Connor_Caine.jpg|images/06.jpg|images/06.jpeg|images/06.png|06.jpg" data-label="Tesla Diner"
+        <div class="shot f-night" data-no="06" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Tesla_Diner_on_Connor_Caine.jpg/960px-Tesla_Diner_on_Connor_Caine.jpg|images/06.jpg|images/06.jpeg|images/06.png|06.jpg" data-label="Tesla Diner" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%ED%85%8C%EC%8A%AC%EB%9D%BC%20%EB%8B%A4%EC%9D%B4%EB%84%88%20%ED%9B%84%EA%B8%B0"
              data-desc="테슬라가 만든 다이너입니다. 건물이 미래적인 디자인이고 대형 스크린에서 영상을 틀어 줍니다. 키오스크나 카운터에서 주문합니다."
              data-map="Tesla Diner Hollywood"></div>
       </div>
@@ -875,7 +874,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">할리우드 사인 전망</span></div>
         <div class="note">레이크 할리우드 파크에서 정면으로 보기</div>
         <div class="sub">오전이 덜 붐비고 사진이 잘 나옴</div>
-        <div class="shot f-palm" data-no="07" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/960px-Hollywood_sign_%288485145044%29.jpg|images/07.jpg|images/07.jpeg|images/07.png|07.jpg" data-label="Hollywood Sign"
+        <div class="shot f-palm" data-no="07" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/960px-Hollywood_sign_%288485145044%29.jpg|images/07.jpg|images/07.jpeg|images/07.png|07.jpg" data-label="Hollywood Sign" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%ED%95%A0%EB%A6%AC%EC%9A%B0%EB%93%9C%20%EC%82%AC%EC%9D%B8%20%EB%B7%B0%ED%8F%AC%EC%9D%B8%ED%8A%B8"
              data-desc="할리우드 사인은 가까이 갈 수 없고 주변 공원에서 바라봅니다. 레이크 할리우드 파크가 사인을 정면으로 크게 볼 수 있는 곳입니다."
              data-map="Lake Hollywood Park"></div>
       </div>
@@ -886,7 +885,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">TCL 차이니즈 극장 / 명예의 거리</span></div>
         <div class="note">배우들의 손도장과 별 모양 이름판</div>
         <div class="sub">할리우드 대로</div>
-        <div class="shot f-coral" data-no="08" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2013%2C_Hollywood_Boulevard%2C_TCL_Chinese_Theatre_-_panoramio.jpg/960px-2013%2C_Hollywood_Boulevard%2C_TCL_Chinese_Theatre_-_panoramio.jpg|images/08.jpg|images/08.jpeg|images/08.png|08.jpg" data-label="TCL Chinese Theatre"
+        <div class="shot f-coral" data-no="08" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2013%2C_Hollywood_Boulevard%2C_TCL_Chinese_Theatre_-_panoramio.jpg/960px-2013%2C_Hollywood_Boulevard%2C_TCL_Chinese_Theatre_-_panoramio.jpg|images/08.jpg|images/08.jpeg|images/08.png|08.jpg" data-label="TCL Chinese Theatre" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=TCL%20%EC%B0%A8%EC%9D%B4%EB%8B%88%EC%A6%88%20%EC%8B%9C%EC%96%B4%ED%84%B0%20%ED%9B%84%EA%B8%B0"
              data-desc="1927년에 문을 연 극장입니다. 앞마당에 배우들의 손도장과 발도장이 있고, 앞 거리 바닥에 명예의 거리 별이 이어집니다."
              data-map="TCL Chinese Theatre"></div>
       </div>
@@ -897,7 +896,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">폴 스미스 핑크 월 / 멜로즈 거리</span></div>
         <div class="note">분홍 벽 앞 사진 / 편집숍과 카페 구경</div>
         <div class="sub">점심은 멜로즈 거리에서</div>
-        <div class="shot f-pink" data-no="09" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Floyds_Barber_Shop%2C_Melrose_Avenue_%285701969594%29.jpg/960px-Floyds_Barber_Shop%2C_Melrose_Avenue_%285701969594%29.jpg|images/09.jpg|images/09.jpeg|images/09.png|09.jpg" data-label="Paul Smith Pink Wall"
+        <div class="shot f-pink" data-no="09" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Floyds_Barber_Shop%2C_Melrose_Avenue_%285701969594%29.jpg/960px-Floyds_Barber_Shop%2C_Melrose_Avenue_%285701969594%29.jpg|images/09.jpg|images/09.jpeg|images/09.png|09.jpg" data-label="Paul Smith Pink Wall" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%ED%8F%B4%EC%8A%A4%EB%AF%B8%EC%8A%A4%20%ED%95%91%ED%81%AC%EC%9B%94%20%EB%A9%9C%EB%A1%9C%EC%A6%88"
              data-desc="멜로즈 거리의 폴 스미스 매장 외벽입니다. 온통 분홍색이라 LA 대표 사진 명소가 됐습니다. 주변 골목에도 예쁜 벽과 가게가 많습니다."
              data-map="Paul Smith Pink Wall Melrose"></div>
       </div>
@@ -914,7 +913,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip move">이동</span><span class="title">BMO 스타디움 도착</span></div>
         <div class="note">우버로 이동 / 경기장 주변이 막혀 일찍 출발</div>
         <div class="sub">투명 가방만 반입 가능</div>
-        <div class="shot f-gold" data-no="10" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/BMO_Stadium_%28Los_Angeles%29.jpg/960px-BMO_Stadium_%28Los_Angeles%29.jpg|images/10.jpg|images/10.jpeg|images/10.png|10.jpg" data-label="BMO Stadium"
+        <div class="shot f-gold" data-no="10" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/BMO_Stadium_%28Los_Angeles%29.jpg/960px-BMO_Stadium_%28Los_Angeles%29.jpg|images/10.jpg|images/10.jpeg|images/10.png|10.jpg" data-label="BMO Stadium" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=BMO%20%EC%8A%A4%ED%83%80%EB%94%94%EC%9B%80%20LAFC%20%EC%A7%81%EA%B4%80"
              data-desc="LAFC의 홈구장입니다. 지붕이 좌석을 덮고 있어 햇빛과 비를 막아 줍니다. 엑스포지션 파크 안에 있어 주변에 박물관과 LA 메모리얼 콜리세움이 있습니다."
              data-map="BMO Stadium"></div>
       </div>
@@ -925,7 +924,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip game">경기</span><span class="title">LAFC vs 밴쿠버 화이트캡스</span></div>
         <div class="note">손흥민 직관 / 웜업부터 보기</div>
         <div class="sub">2027 MLS 정규시즌 홈경기</div>
-        <div class="shot f-gold" data-no="11" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/LAFC_vs_Seattle_Sounders%2C_BMO_Stadium%2C_2024.jpg/960px-LAFC_vs_Seattle_Sounders%2C_BMO_Stadium%2C_2024.jpg|images/11.jpg|images/11.jpeg|images/11.png|11.jpg" data-label="LAFC vs Vancouver"
+        <div class="shot f-gold" data-no="11" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/LAFC_vs_Seattle_Sounders%2C_BMO_Stadium%2C_2024.jpg/960px-LAFC_vs_Seattle_Sounders%2C_BMO_Stadium%2C_2024.jpg|images/11.jpg|images/11.jpeg|images/11.png|11.jpg" data-label="LAFC vs Vancouver" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EC%86%90%ED%9D%A5%EB%AF%BC%20LAFC%20%EC%A7%81%EA%B4%80%20%ED%9B%84%EA%B8%B0"
              data-desc="손흥민 선수가 뛰는 LAFC의 홈경기입니다. 경기 시작 전 웜업 시간에 선수들을 가까이 볼 수 있습니다."
              data-map="BMO Stadium"></div>
       </div>
@@ -955,7 +954,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">멜로즈 플리마켓</span></div>
         <div class="note">빈티지 옷, 수공예품, 라이브 음악</div>
         <div class="sub">일요일만 / 10:00~17:00 / 입장료 있음</div>
-        <div class="shot f-coral" data-no="12" data-fallback="true" data-srcs="https://upload.wikimedia.org/wikipedia/commons/1/1f/Shops_on_Melrose_Avenue_%28Fairfax_District%2C_Los_Angeles%29_%282006_%29.jpg|images/12.jpg|images/12.jpeg|images/12.png|12.jpg" data-label="Melrose Trading Post"
+        <div class="shot f-coral" data-no="12" data-fallback="true" data-srcs="https://upload.wikimedia.org/wikipedia/commons/1/1f/Shops_on_Melrose_Avenue_%28Fairfax_District%2C_Los_Angeles%29_%282006_%29.jpg|images/12.jpg|images/12.jpeg|images/12.png|12.jpg" data-label="Melrose Trading Post" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EB%A9%9C%EB%A1%9C%EC%A6%88%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%94%A9%20%ED%8F%AC%EC%8A%A4%ED%8A%B8"
              data-desc="페어팩스 고등학교 주차장에서 일요일마다 열리는 벼룩시장입니다. 빈티지 옷과 수공예품이 많고 흥정도 할 수 있습니다. 학교 뒤 주차장을 이용할 수 있습니다."
              data-map="Melrose Trading Post"></div>
       </div>
@@ -965,7 +964,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip meal">식사</span><span class="title">더 그로브 점심</span></div>
         <div class="note">야외 쇼핑몰 / 옆 파머스 마켓 푸드코트</div>
-        <div class="shot f-palm" data-no="13" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/THE_GROVE_Los_Angeles.jpg/960px-THE_GROVE_Los_Angeles.jpg|images/13.jpg|images/13.jpeg|images/13.png|13.jpg" data-label="The Grove"
+        <div class="shot f-palm" data-no="13" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/THE_GROVE_Los_Angeles.jpg/960px-THE_GROVE_Los_Angeles.jpg|images/13.jpg|images/13.jpeg|images/13.png|13.jpg" data-label="The Grove" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EB%8D%94%20%EA%B7%B8%EB%A1%9C%EB%B8%8C%20%ED%8C%8C%EB%A8%B8%EC%8A%A4%EB%A7%88%EC%BC%93"
              data-desc="야외 쇼핑몰입니다. 바로 옆 오리지널 파머스 마켓에 다양한 음식점이 모여 있어 점심 먹기 좋습니다."
              data-map="The Grove Los Angeles"></div>
       </div>
@@ -975,7 +974,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip spot">관광</span><span class="title">라치몬트 빌리지</span></div>
         <div class="note">작은 상점과 카페가 이어진 조용한 거리</div>
-        <div class="shot f-pink" data-no="14" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Larchmontsidewalk.jpg/960px-Larchmontsidewalk.jpg|images/14.jpg|images/14.jpeg|images/14.png|14.jpg" data-label="Larchmont Village"
+        <div class="shot f-pink" data-no="14" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Larchmontsidewalk.jpg/960px-Larchmontsidewalk.jpg|images/14.jpg|images/14.jpeg|images/14.png|14.jpg" data-label="Larchmont Village" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EB%9D%BC%EC%B9%98%EB%AA%AC%ED%8A%B8%20%EB%B9%8C%EB%A6%AC%EC%A7%80"
              data-desc="한적한 동네 상점가입니다. 카페와 베이커리, 작은 서점이 모여 있어 산책하며 쉬기 좋습니다."
              data-map="Larchmont Village Los Angeles"></div>
       </div>
@@ -985,7 +984,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip spot">관광</span><span class="title">실버레이크</span></div>
         <div class="note">LA 힙스터 동네 / 카페와 편집숍</div>
-        <div class="shot f-dusk" data-no="15" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Silver_Lake_Reservoir.jpg/960px-Silver_Lake_Reservoir.jpg|images/15.jpg|images/15.jpeg|images/15.png|15.jpg" data-label="Silver Lake"
+        <div class="shot f-dusk" data-no="15" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Silver_Lake_Reservoir.jpg/960px-Silver_Lake_Reservoir.jpg|images/15.jpg|images/15.jpeg|images/15.png|15.jpg" data-label="Silver Lake" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EC%8B%A4%EB%B2%84%EB%A0%88%EC%9D%B4%ED%81%AC%20%ED%9B%84%EA%B8%B0"
              data-desc="젊은 예술가들이 많이 사는 동네입니다. 개성 있는 카페와 편집숍이 많고 저수지 주변 산책로가 있습니다."
              data-map="Silver Lake Los Angeles"></div>
       </div>
@@ -996,7 +995,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">그리피스 천문대 일몰 / 야경</span></div>
         <div class="note">LA 시내 야경과 할리우드 사인을 한 번에</div>
         <div class="sub">무료 입장 / 월요일 휴관 / 주차 유료</div>
-        <div class="shot f-night" data-no="16" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Griffith_Observatory_-_Dusk.jpg/960px-Griffith_Observatory_-_Dusk.jpg|images/16.jpg|images/16.jpeg|images/16.png|16.jpg" data-label="Griffith Observatory"
+        <div class="shot f-night" data-no="16" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Griffith_Observatory_-_Dusk.jpg/960px-Griffith_Observatory_-_Dusk.jpg|images/16.jpg|images/16.jpeg|images/16.png|16.jpg" data-label="Griffith Observatory" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EA%B7%B8%EB%A6%AC%ED%94%BC%EC%8A%A4%20%EC%B2%9C%EB%AC%B8%EB%8C%80%20%EC%95%BC%EA%B2%BD"
              data-desc="LA에서 야경이 가장 유명한 곳입니다. 해 질 무렵 도착하면 노을과 시내 불빛을 모두 볼 수 있습니다. 입장은 무료이고 플라네타리움 쇼는 유료입니다."
              data-map="Griffith Observatory"></div>
       </div>
@@ -1025,7 +1024,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">소파이 스타디움 투어</span></div>
         <div class="note">NFL 램스와 차저스 홈구장 / 2026 월드컵 경기장</div>
         <div class="sub">잉글우드 / 투어 사전 예약</div>
-        <div class="shot f-ocean" data-no="17" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/SoFi_Stadium_%2851126606022%29.jpg/960px-SoFi_Stadium_%2851126606022%29.jpg|images/17.jpg|images/17.jpeg|images/17.png|17.jpg" data-label="SoFi Stadium"
+        <div class="shot f-ocean" data-no="17" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/SoFi_Stadium_%2851126606022%29.jpg/960px-SoFi_Stadium_%2851126606022%29.jpg|images/17.jpg|images/17.jpeg|images/17.png|17.jpg" data-label="SoFi Stadium" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EC%86%8C%ED%8C%8C%EC%9D%B4%20%EC%8A%A4%ED%83%80%EB%94%94%EC%9B%80%20%ED%88%AC%EC%96%B4%20%ED%9B%84%EA%B8%B0"
              data-desc="세계에서 가장 비싼 경기장 중 하나로 꼽히는 곳입니다. 천장에 매달린 양면 대형 스크린이 유명하고, 투어로 라커룸과 필드 가까이 들어가 볼 수 있습니다."
              data-map="SoFi Stadium"></div>
       </div>
@@ -1036,7 +1035,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">COSM 쇼 관람 / 점심</span></div>
         <div class="note">대형 돔 스크린 몰입형 쇼 / 좌석에서 식사 주문</div>
         <div class="sub">소파이 스타디움 바로 옆 / 쇼 시간 사전 예약</div>
-        <div class="shot f-night" data-no="18" data-fallback="true" data-srcs="images/18.jpg|images/18.jpeg|images/18.png|18.jpg" data-label="Cosm Los Angeles"
+        <div class="shot f-night" data-no="18" data-fallback="true" data-srcs="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20960%20540%22%3E%0A%3Cdefs%3E%0A%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2230%25%22%20r%3D%2280%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232b1a5e%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%230d0a24%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2305040f%22/%3E%3C/radialGradient%3E%0A%3CradialGradient%20id%3D%22dome%22%20cx%3D%2250%25%22%20cy%3D%22100%25%22%20r%3D%22100%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe9a8%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23ff9a3c%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ff3d8b%22/%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%237b3cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231fb6ff%22/%3E%3C/radialGradient%3E%0A%3ClinearGradient%20id%3D%22pitch%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231f8f4e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d5a2f%22/%3E%3C/linearGradient%3E%0A%3CradialGradient%20id%3D%22glow%22%20cx%3D%2250%25%22%20cy%3D%2280%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff7ad9%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff7ad9%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%0A%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2214%22/%3E%3C/filter%3E%0A%3CclipPath%20id%3D%22dc%22%3E%3Cpath%20d%3D%22M90%20430%20A390%20360%200%200%201%20870%20430%20Z%22/%3E%3C/clipPath%3E%0A%3C/defs%3E%0A%3Crect%20width%3D%22960%22%20height%3D%22540%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2260%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2230%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%2250%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22120%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22170%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%2222%22%20r%3D%221.3%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2218%22%20r%3D%221%22/%3E%3C/g%3E%0A%3Cellipse%20cx%3D%22480%22%20cy%3D%22330%22%20rx%3D%22470%22%20ry%3D%22260%22%20fill%3D%22url%28%23glow%29%22%20filter%3D%22url%28%23b%29%22/%3E%0A%3Cpath%20d%3D%22M90%20430%20A390%20360%200%200%201%20870%20430%20Z%22%20fill%3D%22url%28%23dome%29%22%20opacity%3D%22.95%22/%3E%0A%3Cg%20clip-path%3D%22url%28%23dc%29%22%3E%0A%20%3Cg%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M480%20430%20L90%20430%22/%3E%3Cpath%20d%3D%22M480%20430%20L140%20250%22/%3E%3Cpath%20d%3D%22M480%20430%20L250%20120%22/%3E%3Cpath%20d%3D%22M480%20430%20L400%2075%22/%3E%3Cpath%20d%3D%22M480%20430%20L560%2075%22/%3E%3Cpath%20d%3D%22M480%20430%20L710%20120%22/%3E%3Cpath%20d%3D%22M480%20430%20L820%20250%22/%3E%3Cpath%20d%3D%22M480%20430%20L870%20430%22/%3E%0A%20%20%3Cellipse%20cx%3D%22480%22%20cy%3D%22430%22%20rx%3D%22300%22%20ry%3D%22270%22/%3E%3Cellipse%20cx%3D%22480%22%20cy%3D%22430%22%20rx%3D%22200%22%20ry%3D%22180%22/%3E%3Cellipse%20cx%3D%22480%22%20cy%3D%22430%22%20rx%3D%22110%22%20ry%3D%22100%22/%3E%0A%20%3C/g%3E%0A%20%3Cpath%20d%3D%22M200%20430%20L330%20290%20L630%20290%20L760%20430%20Z%22%20fill%3D%22url%28%23pitch%29%22/%3E%0A%20%3Cg%20stroke%3D%22%23e9fff1%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M200%20430%20L330%20290%20L630%20290%20L760%20430%22/%3E%3Cpath%20d%3D%22M480%20290%20L480%20430%22/%3E%3Cellipse%20cx%3D%22480%22%20cy%3D%22352%22%20rx%3D%2262%22%20ry%3D%2222%22/%3E%3C/g%3E%0A%20%3Cg%20fill%3D%22%230b0b14%22%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22340%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%22372%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22398%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22330%22%20r%3D%226%22/%3E%3C/g%3E%0A%20%3Cg%20fill%3D%22%23ffd34d%22%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%22360%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22318%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22455%22%20cy%3D%22370%22%20r%3D%227%22/%3E%3C/g%3E%0A%20%3Ccircle%20cx%3D%22500%22%20cy%3D%22352%22%20r%3D%225%22%20fill%3D%22%23fff%22/%3E%0A%20%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22215%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22165%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%22135%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22580%22%20cy%3D%22135%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22660%22%20cy%3D%22165%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22730%22%20cy%3D%22215%22%20r%3D%223%22/%3E%3C/g%3E%0A%3C/g%3E%0A%3Cpath%20d%3D%22M90%20430%20A390%20360%200%200%201%20870%20430%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%223%22/%3E%0A%3Cpath%20d%3D%22M90%20430%20A390%20360%200%200%201%20870%20430%22%20fill%3D%22none%22%20stroke%3D%22%23ff9ae6%22%20stroke-width%3D%2210%22%20opacity%3D%22.35%22%20filter%3D%22url%28%23b%29%22/%3E%0A%3Cg%20fill%3D%22%2307060f%22%3E%0A%20%3Cpath%20d%3D%22M0%20540%20L0%20455%20Q480%20415%20960%20455%20L960%20540Z%22/%3E%0A%3C/g%3E%0A%3Cg%20fill%3D%22%2312101f%22%3E%0A%20%3Cpath%20d%3D%22M0%20540%20L0%20485%20Q480%20450%20960%20485%20L960%20540Z%22/%3E%0A%3C/g%3E%0A%3Cg%20fill%3D%22%23000%22%3E%0A%20%3Cg%20transform%3D%22translate%280%2C470%29%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2210%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%226%22%20r%3D%2216%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%224%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%222%22%20r%3D%2216%22/%3E%3Ccircle%20cx%3D%22460%22%20cy%3D%220%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%22570%22%20cy%3D%222%22%20r%3D%2216%22/%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%224%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%22780%22%20cy%3D%226%22%20r%3D%2216%22/%3E%3Ccircle%20cx%3D%22890%22%20cy%3D%2210%22%20r%3D%2215%22/%3E%3C/g%3E%0A%20%3Cpath%20d%3D%22M0%20540%20L0%20500%20Q480%20470%20960%20500%20L960%20540Z%22/%3E%0A%20%3Cpath%20d%3D%22M320%20468%20l14%20-60%20l10%204%20l-12%2058z%20M640%20470%20l-10%20-62%20l10%20-3%20l12%2062z%22/%3E%0A%3C/g%3E%0A%3Ctext%20x%3D%22480%22%20y%3D%22525%22%20text-anchor%3D%22middle%22%20font-family%3D%22Montserrat%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2220%22%20letter-spacing%3D%2210%22%20fill%3D%22%23fff%22%20opacity%3D%22.85%22%3ESHARED%20REALITY%20DOME%3C/text%3E%0A%3C/svg%3E%0A|images/18.jpg|images/18.jpeg|images/18.png|18.jpg" data-label="Cosm Los Angeles" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EC%BD%94%EC%A6%98%20Cosm%20%ED%9B%84%EA%B8%B0"
              data-desc="지름 약 26m의 대형 LED 돔 안에서 스포츠 생중계와 공연, 영화를 보는 곳입니다. 헤드셋 없이 경기장 한가운데 앉은 느낌을 주고, 좌석마다 담당 서버가 있어 식사와 음료를 주문할 수 있습니다. 화면이 커서 어지러움을 잘 느끼면 조심하세요."
              data-map="Cosm Los Angeles Inglewood"></div>
       </div>
@@ -1046,7 +1045,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip meal">식사</span><span class="title">베니스 운하 / 애벗 키니 카페</span></div>
         <div class="note">운하를 따라 산책 / 애벗 키니 거리 카페</div>
-        <div class="shot f-palm" data-no="19" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Los_Angeles_-_Venice_Canal_Historic_District_01.jpg/960px-Los_Angeles_-_Venice_Canal_Historic_District_01.jpg|images/19.jpg|images/19.jpeg|images/19.png|19.jpg" data-label="Venice Canals"
+        <div class="shot f-palm" data-no="19" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Los_Angeles_-_Venice_Canal_Historic_District_01.jpg/960px-Los_Angeles_-_Venice_Canal_Historic_District_01.jpg|images/19.jpg|images/19.jpeg|images/19.png|19.jpg" data-label="Venice Canals" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LA%20%EB%B2%A0%EB%8B%88%EC%8A%A4%20%EC%9A%B4%ED%95%98%20%ED%9B%84%EA%B8%B0"
              data-desc="작은 운하와 다리 사이로 예쁜 집들이 이어진 조용한 동네입니다. 근처 애벗 키니 거리에 맛집과 카페가 많습니다."
              data-map="Venice Canals"></div>
       </div>
@@ -1057,7 +1056,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
         <div class="row-head"><span class="chip spot">관광</span><span class="title">산타모니카 피어 일몰</span></div>
         <div class="note">관람차가 있는 해변 부두 / 루트 66의 끝</div>
         <div class="sub">일몰 17:55 전후</div>
-        <div class="shot f-coral" data-no="20" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Santa_Monica_Pier_in_Los_Angeles.jpg/960px-Santa_Monica_Pier_in_Los_Angeles.jpg|images/20.jpg|images/20.jpeg|images/20.png|20.jpg" data-label="Santa Monica Pier"
+        <div class="shot f-coral" data-no="20" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Santa_Monica_Pier_in_Los_Angeles.jpg/960px-Santa_Monica_Pier_in_Los_Angeles.jpg|images/20.jpg|images/20.jpeg|images/20.png|20.jpg" data-label="Santa Monica Pier" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EC%82%B0%ED%83%80%EB%AA%A8%EB%8B%88%EC%B9%B4%20%ED%94%BC%EC%96%B4%20%ED%9B%84%EA%B8%B0"
              data-desc="관람차와 놀이기구가 있는 바닷가 부두입니다. 미국 횡단 도로 루트 66의 끝 지점이고, 해 질 무렵 관람차에 불이 켜지는 풍경이 유명합니다."
              data-map="Santa Monica Pier"></div>
       </div>
@@ -1067,7 +1066,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip rest">휴식</span><span class="title">쉐라톤 게이트웨이 체크인</span></div>
         <div class="note">공항 앞 호텔 / 짐 정리</div>
-        <div class="shot f-ocean" data-no="21" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/LAX_Theme_Building_and_moon_from_northwest_2016-07-21.jpg/960px-LAX_Theme_Building_and_moon_from_northwest_2016-07-21.jpg|images/21.jpg|images/21.jpeg|images/21.png|21.jpg" data-label="Sheraton Gateway LAX"
+        <div class="shot f-ocean" data-no="21" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/LAX_Theme_Building_and_moon_from_northwest_2016-07-21.jpg/960px-LAX_Theme_Building_and_moon_from_northwest_2016-07-21.jpg|images/21.jpg|images/21.jpeg|images/21.png|21.jpg" data-label="Sheraton Gateway LAX" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=%EC%89%90%EB%9D%BC%ED%86%A4%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20LAX%20%ED%9B%84%EA%B8%B0"
              data-desc="LAX 바로 앞 호텔입니다. 귀국 날 아침 공항까지 차로 5분이라 이른 출국에 편합니다."
              data-map="Sheraton Gateway Los Angeles Hotel"></div>
       </div>
@@ -1094,7 +1093,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="c">
         <div class="row-head"><span class="chip move">이동</span><span class="title">렌터카 반납, 출국 수속</span></div>
         <div class="note">LAX 렌터카 센터에서 반납 후 셔틀로 터미널 이동</div>
-        <div class="shot f-ocean" data-no="22" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/LAX_Rental_Car_Center_Exterior_1.jpg/960px-LAX_Rental_Car_Center_Exterior_1.jpg|images/22.jpg|images/22.jpeg|images/22.png|22.jpg" data-label="LAX Rental Car Center"
+        <div class="shot f-ocean" data-no="22" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/LAX_Rental_Car_Center_Exterior_1.jpg/960px-LAX_Rental_Car_Center_Exterior_1.jpg|images/22.jpg|images/22.jpeg|images/22.png|22.jpg" data-label="LAX Rental Car Center" data-blog="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=LAX%20%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EB%B0%98%EB%82%A9%20%ED%9B%84%EA%B8%B0"
              data-desc="LAX 렌터카 센터입니다. 반납 후 무료 셔틀로 터미널까지 이동합니다. 셔틀 시간을 생각해 여유 있게 반납하세요."
              data-map="LAX Rental Car Center"></div>
       </div>
@@ -1158,7 +1157,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
       <div class="lb-title" id="lb-title"></div>
       <div class="lb-desc" id="lb-desc"></div>
       <div class="lb-addr" id="lb-addr"></div>
-      <a class="lb-map" id="lb-map" target="_blank" rel="noopener">구글 지도에서 열기</a>
+      <div class="lb-btns"><a class="lb-map lb-blog" id="lb-blog" target="_blank" rel="noopener">블로그 후기 보기</a><a class="lb-map lb-gmap" id="lb-map" target="_blank" rel="noopener">구글 지도</a></div>
     </div>
   </div>
 </div>
@@ -1357,15 +1356,10 @@ function openLb(shot) {
     const addrEl = document.getElementById('lb-addr');
     if (addr) { addrEl.textContent = addr; addrEl.classList.remove('hide'); }
     else { addrEl.classList.add('hide'); }
-    const btn = document.getElementById('lb-map');
+    document.getElementById('lb-map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+    const bb = document.getElementById('lb-blog');
     const blog = (shot.dataset.blog || '').trim();
-    if (blog) {
-      btn.href = blog;
-      btn.textContent = '블로그 후기 보기';
-    } else {
-      btn.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-      btn.textContent = '구글 지도에서 열기';
-    }
+    if (blog) { bb.href = blog; bb.style.display = ''; } else { bb.style.display = 'none'; }
 
     document.getElementById('lb').classList.add('show');
     document.body.classList.add('lb-open');
