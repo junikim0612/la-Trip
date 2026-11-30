@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FBF8F4">
+<meta name="supported-color-schemes" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>LA 여행 일정</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="LA 여행 일정">
+<meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
+<!-- v5 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root {
+  color-scheme: light only;
+
+  --sky:        #F0643F;
+  --sky-light:  #FFB38A;
+  --sky-deep:   #C2452E;
+  --aqua:       #E2557A;
+  --sand:       #F2B35A;
+  --coral:      #F0643F;
+  --sea:        #2C3E73;
+
+  --canvas:     #FFFFFF;
+  --canvas-soft:#FFF8F2;
+  --tint:       #FFF3EA;
+  --hairline:   #F2E2D6;
+
+  --ink:        #1E2140;
+  --ink-2:      #46496B;
+  --ink-3:      #8A8AA3;
+  --on-dark:    #FFFFFF;
+
+  --sh-1: 0 1px 3px rgba(90, 40, 70, 0.07);
+  --sh-2: 0 10px 30px -12px rgba(90, 40, 70, 0.28), 0 2px 6px rgba(90, 40, 70, 0.05);
+
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px; --r-pill: 9999px;
+  --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* 다크모드에서도 배경이 검게 뜨지 않도록 고정 */
+html {
+  background-color: #FFF3EA !important;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+body {
+  background-color: #FFF3EA !important;
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 55%),
+    linear-gradient(180deg, #FFF3EA 0%, #FFF9F4 30%, #FFF3EA 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.2px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  min-height: 100vh;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background-color: #FFF3EA !important; color: #1E2140 !important; }
+  .lb-card, .lb-body { background-color: #FFFFFF !important; }
+  .day-card { background-color: #FFFBF7 !important; }
+  .row .t { color: var(--sky-deep) !important; }
+  .facts { background-image: linear-gradient(135deg, #FFF8F2 0%, #FFEDE2 100%) !important; background-color: #FFF8F2 !important; }
+  .book { background-image: linear-gradient(160deg, #FFFAF6 0%, #FFEFE6 100%) !important; background-color: #FFFAF6 !important; }
+  .memo { background-image: linear-gradient(150deg, #3B2C6E 0%, #2B2056 55%, #1E1740 100%) !important; background-color: #2B2056 !important; }
+  .memo h2 { color: #FFFFFF !important; }
+  .memo-row .k { color: #FFB38A !important; }
+  .memo-row .v { color: rgba(255,255,255,0.92) !important; }
+  .pill { background-color: color-mix(in srgb, var(--pc) 9%, #ffffff) !important; }
+  .day-title, .day-theme, .day-num { color: #FFFFFF !important; }
+  .day-head { background-image: linear-gradient(150deg, var(--deep-a) 0%, var(--deep-b) 100%) !important; }
+  .day-num { background-color: rgba(255,255,255,0.26) !important; }
+  .row .title, .book-name, .lb-title, .fact .v, .book-grid .v { color: #1E2140 !important; }
+  .row .note, .lb-desc, .book-meta, .hero-lead { color: #46496B !important; }
+  .row .sub, .fact .k, .book-desc, .legend span, .footer, .lb-addr { color: #8A8AA3 !important; }
+  .memo, .memo * { text-shadow: none; }
+  .fly-strip, .board { color: #FFFFFF !important; }
+}
+.tnum { font-feature-settings: "tnum"; }
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+
+
+
+
+
+/* ═══════ 인트로 ═══════ */
+#intro {
+  position: fixed; inset: 0; z-index: 2000; overflow: hidden;
+  background: #1a1030 center/cover no-repeat;
+  background-image: none;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0 24px 7vh;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+#intro.exit { opacity: 0; transform: scale(1.06); pointer-events: none; }
+#introVideo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 1;
+}
+#intro::after {
+  content: ''; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(26,16,48,0.12) 0%, rgba(26,16,48,0.04) 38%, rgba(26,16,48,0.55) 78%, rgba(20,12,38,0.82) 100%);
+}
+.intro-sound {
+  position: absolute; top: 22px; right: 20px; z-index: 4;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; -webkit-appearance: none; appearance: none; padding: 0;
+  opacity: 0; animation: introUp 1.2s ease .6s forwards;
+  -webkit-tap-highlight-color: transparent; transition: background .2s ease;
+}
+.intro-sound svg { width: 19px; height: 19px; }
+.intro-sound.on { background: rgba(255,255,255,0.3); }
+.intro-cta {
+  position: relative; z-index: 3; width: 100%; max-width: 420px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.intro-mark {
+  font-family: 'Outfit', sans-serif; font-weight: 200; font-size: 10px;
+  letter-spacing: 7px; text-indent: 7px; text-transform: uppercase;
+  color: rgba(255,255,255,0.72); margin-bottom: 14px;
+  opacity: 0; animation: introUp 1.3s cubic-bezier(.16,1,.3,1) .8s forwards;
+}
+.intro-rule {
+  width: 1px; height: 34px; margin-bottom: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.6));
+  opacity: 0; animation: introUp 1.3s ease 1.2s forwards;
+}
+.intro-btn {
+  width: auto; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+  padding: 17px 34px; min-height: 56px; border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.13);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  color: #fff; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 14px;
+  letter-spacing: 5px; text-indent: 5px; text-transform: uppercase;
+  cursor: pointer; -webkit-appearance: none; appearance: none;
+  box-shadow: 0 12px 34px -18px rgba(0,0,0,0.9);
+  opacity: 0; animation: introUp 1.4s cubic-bezier(.16,1,.3,1) 1.6s forwards;
+  transition: background .25s ease, transform .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro-btn:active { background: rgba(255,255,255,0.28); transform: scale(0.985); }
+.intro-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+@keyframes pulseRing { 0%,100% { transform: scale(1); opacity: .35; } 50% { transform: scale(1.35); opacity: 0; } }
+@keyframes introUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+body.intro-on { overflow: hidden; }
+body.intro-on .hero, body.intro-on main, body.intro-on .footer { opacity: 0; }
+.hero, main, .footer { transition: opacity 1.2s ease; }
+@media (prefers-reduced-motion: reduce) { .intro-btn { opacity: 1 !important; animation: none !important; } }
+
+/* ═══════ HERO ═══════ */
+.hero { position: relative; padding: 52px 20px 24px; overflow: hidden; }
+.mesh { position: absolute; top: -80px; left: -20%; right: -20%; height: 520px; z-index: 0; pointer-events: none; }
+.hero-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  color: #C2452E; margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 44px; font-weight: 800; line-height: 1.08; letter-spacing: -1.8px;
+  color: var(--ink); margin-bottom: 14px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, #F0643F 0%, #E2557A 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-lead { font-size: clamp(13px, 3.9vw, 15.5px); font-weight: 500; color: #46496B; margin-bottom: 14px; }
+.hero-dates {
+  display: inline-block; font-size: 13.5px; font-weight: 700; color: #9B3A2A;
+  background: linear-gradient(135deg, #FFE1CF 0%, #FCD3E1 100%);
+  border: 1px solid rgba(194,69,46,0.14);
+  padding: 8px 15px; border-radius: var(--r-pill);
+  font-feature-settings: "tnum";
+}
+
+/* ═══════ 항공편 ═══════ */
+.board {
+  margin-top: 24px;
+  border-radius: var(--r-xl);
+  padding: 22px;
+  color: var(--on-dark);
+  background: linear-gradient(150deg, #FF9A5E 0%, #E5546F 45%, #5B3A9E 100%);
+  box-shadow: var(--sh-2);
+  position: relative;
+  overflow: hidden;
+}
+.board::after {
+  content: '';
+  position: absolute; right: -60px; top: -70px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+}
+.board-head {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.22);
+}
+.board-head .label { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,0.88); }
+.board-head .airline { margin-left: auto; font-size: 13px; color: rgba(255,255,255,0.86); }
+.leg { position: relative; z-index: 1; padding-top: 18px; }
+.leg + .leg { border-top: 1px solid rgba(255,255,255,0.22); margin-top: 18px; }
+.leg-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+  background: rgba(255,255,255,0.95); color: #5B3A9E;
+  padding: 3px 10px; border-radius: var(--r-pill);
+}
+.tag.back { background: rgba(255,255,255,0.22); color: #fff; }
+.leg-date { font-size: 13.5px; font-weight: 700; font-feature-settings: "tnum"; }
+.leg-dur { margin-left: auto; font-size: 12.5px; color: rgba(255,255,255,0.88); font-feature-settings: "tnum"; }
+.leg-body { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.pt.right { text-align: right; }
+.pt .time { font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; font-feature-settings: "tnum"; }
+.pt .code { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: rgba(255,255,255,0.9); margin-top: 3px; }
+.pt .place { font-size: 11.5px; color: rgba(255,255,255,0.82); margin-top: 1px; }
+.arc { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 84px; padding: 0 4px; }
+.arc-line { position: relative; width: 100%; height: 1px; background: rgba(255,255,255,0.45); }
+.arc-line::after {
+  content: '✈'; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -55%); font-size: 12px; line-height: 1;
+  background: #E5546F; padding: 0 5px;
+}
+.arc .no { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.8); }
+.leg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.85); }
+.leg-foot i { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.45); }
+
+/* ═══════ FACTS ═══════ */
+.facts {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: linear-gradient(135deg, #FFF8F2 0%, #FFEDE2 100%); border: 1px solid var(--hairline);
+  border-radius: var(--r-lg); margin-top: 12px; overflow: hidden;
+  box-shadow: var(--sh-1);
+}
+.fact { padding: 13px 10px; text-align: center; }
+.fact + .fact { border-left: 1px solid var(--hairline); }
+.fact .k { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
+.fact .v { font-size: 14.5px; font-weight: 700; color: var(--ink); font-feature-settings: "tnum"; letter-spacing: -0.4px; }
+
+/* ═══════ 예약 카드 ═══════ */
+.books { display: grid; gap: 10px; margin-top: 10px; }
+.book {
+  background: linear-gradient(160deg, #FFFAF6 0%, #FFEFE6 100%); border: 1px solid var(--hairline);
+  border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--sh-1);
+}
+.book-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.book-kind {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+  color: #fff; background: var(--sky);
+  padding: 4px 10px; border-radius: var(--r-pill);
+}
+.book-name { font-size: 17px; font-weight: 700; letter-spacing: -0.5px; }
+.book-desc { font-size: 12.5px; color: var(--ink-3); margin-bottom: 12px; }
+.book-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 12px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+}
+.book-grid .k { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 3px; }
+.book-grid .v { font-size: 15px; font-weight: 700; font-feature-settings: "tnum"; letter-spacing: -0.4px; }
+.book-meta { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); }
+.book-meta span { display: flex; gap: 7px; align-items: flex-start; }
+.book-meta b { flex: 0 0 auto; white-space: nowrap; }
+.book-meta b { font-weight: 700; color: var(--ink); }
+.book-call {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+  padding: 11px 18px; min-height: 44px; border-radius: var(--r-pill);
+  background: var(--sky); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 6px 16px -8px rgba(240,100,63,0.9);
+}
+.book-call:active { background: var(--sky-deep); }
+
+.maplink {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 12px; padding: 14px; min-height: 48px;
+  border-radius: var(--r-pill); text-decoration: none;
+  background: linear-gradient(135deg, #FF9A5E 0%, #5B3A9E 100%);
+  color: #fff; font-size: 15px; font-weight: 700; letter-spacing: -0.3px;
+  box-shadow: 0 10px 24px -14px rgba(91,58,158,0.95);
+}
+.maplink:active { filter: brightness(0.92); }
+
+/* ═══════ DAY NAV ═══════ */
+.daynav { display: flex; gap: 6px; margin-top: 14px; }
+.pill {
+  flex: 1 1 0; min-width: 0; text-align: center;
+  background-color: color-mix(in srgb, var(--pc) 9%, #ffffff);
+  font-family: var(--font); font-size: 13.5px; font-weight: 700; line-height: 1;
+  padding: 13px 6px; min-height: 44px; border-radius: var(--r-pill);
+  border: 1px solid var(--pc); background: var(--canvas); color: var(--pc);
+  cursor: pointer; -webkit-appearance: none; appearance: none;
+  -webkit-tap-highlight-color: transparent; transition: background 0.16s ease, color 0.16s ease;
+  --pc: var(--sky);
+}
+.pill .d { font-feature-settings: "tnum"; font-weight: 600; opacity: 0.66; margin-left: 4px; }
+.pill.p1 { --pc: #F0643F; } .pill.p2 { --pc: #16A79B; }
+.pill.p3 { --pc: #D08B45; } .pill.p4 { --pc: #2C3E73; }
+.pill:active, .pill:hover { background: var(--pc); color: #fff; }
+.pill:active .d, .pill:hover .d { opacity: 0.85; }
+.pill:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+
+/* ═══════ DAY ═══════ */
+.day { margin-top: 32px; scroll-margin-top: 12px; --accent: var(--sky); --accent-soft: var(--tint); }
+.day.d1 { --accent: #F0643F; --accent-soft: #FFE9E1; --tint-a: #CFEAF7; --tint-b: #EAF7FC; --card-bg: #F6FBFE; --deep-a: #2FADDD; --deep-b: #0C6791; }
+.day.d2 { --accent: #16A79B; --accent-soft: #EDE7FA; --tint-a: #CFEEE9; --tint-b: #E9F8F6; --card-bg: #F5FCFB; --deep-a: #24BCAE; --deep-b: #0A776F; }
+.day.d3 { --accent: #D08B45; --accent-soft: #FBF0E2; --tint-a: #F4E2CB; --tint-b: #FBF2E6; --card-bg: #FEFAF5; --deep-a: #E19A54; --deep-b: #A96A2C; }
+.day.d4 { --accent: #2C3E73; --accent-soft: #E6EFF6; --tint-a: #D7E5F0; --tint-b: #EDF4F9; --card-bg: #F7FAFD; --deep-a: #3E7BA8; --deep-b: #17415E; }
+.day-card {
+  background: #FFFBF7; border: 1px solid var(--hairline);
+  border-radius: var(--r-lg); padding: 0 20px 18px; box-shadow: var(--sh-1); overflow: hidden;
+}
+.day-card::before { content: none; }
+.day-head {
+  margin: 0 -20px 6px;
+  padding: 22px 20px 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--deep-a) 0%, var(--deep-b) 100%);
+  border-bottom: none;
+  box-shadow: 0 8px 20px -14px rgba(90,40,70,0.9);
+}
+.day-head::after {
+  content: '';
+  position: absolute; right: -46px; top: -70px;
+  width: 190px; height: 190px; border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+}
+.day-head > * { position: relative; z-index: 1; }
+.day-num {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: #fff; background: rgba(255,255,255,0.26); padding: 4px 11px; border-radius: var(--r-pill); margin-bottom: 12px;
+}
+.day-title { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -1.1px; color: #fff; margin-bottom: 6px; font-feature-settings: "tnum"; }
+.day-title .dow { font-size: 19px; font-weight: 600; color: rgba(255,255,255,0.72); }
+.day-theme { font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.9); }
+.daymap {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 16px; padding: 9px 16px; min-height: 40px;
+  border-radius: 9999px; border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font-family: var(--font); font-size: 13px; font-weight: 600;
+  letter-spacing: -0.2px; cursor: pointer; -webkit-appearance: none; appearance: none;
+  -webkit-tap-highlight-color: transparent; transition: background .2s ease;
+}
+.daymap:active { background: rgba(255,255,255,0.32); }
+
+/* ═══════ TIMELINE ═══════ */
+.row { display: flex; gap: 14px; padding: 16px 0; }
+.row + .row { border-top: 1px solid var(--hairline); }
+.row .t {
+  flex: 0 0 46px; font-size: 14px; font-weight: 700; color: var(--sky-deep);
+  font-feature-settings: "tnum"; letter-spacing: -0.4px; padding-top: 2px;
+}
+.row .c { flex: 1; min-width: 0; }
+.row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: var(--r-pill); flex-shrink: 0; }
+.chip.meal { background: #FFE6DE; color: #D2452A; }
+.chip.spot { background: #FFE9E1; color: #C2452E; }
+.chip.move { background: #F2EEF3; color: #7D7A94; }
+.chip.rest { background: #EDE7FA; color: #5B3FA8; }
+.chip.fly  { background: linear-gradient(135deg,#F0643F,#5B3A9E); color: #fff; }
+.row .title { font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -0.4px; }
+.row .note { font-size: 14.5px; color: var(--ink-2); margin-top: 4px; }
+.row .sub  { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+
+/* 사진 슬롯 */
+.shot {
+  margin-top: 12px; width: 100%; aspect-ratio: 4 / 3;
+  border-radius: var(--r-md); overflow: hidden; position: relative;
+  background: var(--canvas-soft); cursor: pointer; box-shadow: var(--sh-1);
+}
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot[data-fallback]::after {
+  content: attr(data-label); position: absolute; inset: 0;
+  display: flex; align-items: flex-end; padding: 18px;
+  font-size: 18px; font-weight: 700; letter-spacing: -0.4px; color: #fff;
+  background: var(--fill, linear-gradient(145deg, #8FDCF3 0%, #2FB0DC 55%, #14719E 100%));
+  text-shadow: 0 1px 8px rgba(60,20,40,0.3);
+}
+.f-sky    { --fill: linear-gradient(145deg, #8FDCF3 0%, #2FB0DC 55%, #14719E 100%); }
+.f-aqua   { --fill: linear-gradient(145deg, #9BE9DE 0%, #22BCAE 55%, #0E8378 100%); }
+.f-sand   { --fill: linear-gradient(145deg, #FBEBD3 0%, #E7B075 50%, #C07E3C 100%); }
+.f-sunset { --fill: linear-gradient(145deg, #FFE0C6 0%, #F79C7E 50%, #E0705F 100%); }
+.f-deep   { --fill: linear-gradient(145deg, #6FB6D8 0%, #2F6D95 55%, #14405C 100%); }
+.f-mist   { --fill: linear-gradient(145deg, #FBE9DD 0%, #9CCBE2 50%, #5C93B4 100%); }
+.shot::before {
+  content: ''; position: absolute; top: 10px; right: 10px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 2;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='8' x2='12' y2='12'/><line x1='12' y1='16' x2='12.01' y2='16'/><circle cx='12' cy='12' r='10'/></svg>");
+  background-repeat: no-repeat; background-position: center; pointer-events: none;
+}
+
+.fly-strip {
+  margin-top: 12px; border-radius: var(--r-md); padding: 13px 16px;
+  background: linear-gradient(135deg, #F0643F 0%, #5B3A9E 100%);
+  color: #fff; display: flex; align-items: center; gap: 10px; font-feature-settings: "tnum";
+  box-shadow: 0 8px 20px -12px rgba(91,58,158,0.9);
+}
+.fly-strip .code { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+.fly-strip .mid { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: -0.4px; }
+
+
+
+/* ═══════ 동선 지도 모달 ═══════ */
+.mapmodal {
+  position: fixed; inset: 0; background: rgba(32,20,52,0.62);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  z-index: 1100; display: none; align-items: flex-start; justify-content: center;
+  padding: 16px 12px; overflow-y: auto;
+}
+.mapmodal.show { display: flex; }
+.mapcard {
+  background: #FFFBF7; border-radius: var(--r-lg); max-width: 520px; width: 100%;
+  margin: auto; overflow: hidden; box-shadow: var(--sh-2);
+  max-height: 92vh; display: flex; flex-direction: column;
+}
+.maphead { display: flex; align-items: center; padding: 14px 16px 10px; flex: 0 0 auto; }
+.maptitle { font-size: 19px; font-weight: 800; letter-spacing: -0.7px; }
+.mapx { margin-left: auto; width: 34px; height: 34px; border: none; border-radius: 50%;
+  background: #FFF3EA; color: var(--ink); font-family: var(--font); font-size: 15px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; -webkit-appearance: none; }
+.mtabs { display: flex; gap: 6px; padding: 0 16px 10px; flex: 0 0 auto; }
+.mtab { flex: 1 1 0; font-family: var(--font); font-size: 13px; font-weight: 700; line-height: 1.2;
+  padding: 9px 4px; min-height: 44px; border-radius: var(--r-pill); border: 1px solid var(--mc);
+  background: color-mix(in srgb, var(--mc) 9%, #fff); color: var(--mc); cursor: pointer; -webkit-appearance: none; }
+.mtab span { display: block; font-size: 11px; font-weight: 600; opacity: .7; font-feature-settings: "tnum"; }
+.mtab[aria-pressed="true"] { background: var(--mc); color: #fff; }
+.mframewrap { position: relative; width: 100%; height: 34vh; min-height: 210px; flex: 0 0 auto; background: #FBE9DD; }
+#leafmap { width: 100%; height: 100%; }
+#mapnote { display: none; position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 500;
+  background: rgba(30,33,64,0.88); color: #fff; font-size: 12px; font-weight: 600;
+  padding: 9px 12px; border-radius: 10px; line-height: 1.45; }
+.leaflet-container { font-family: var(--font); background: #FBE9DD; }
+.pinno { display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; color:#fff; font-size:12px; font-weight:800; box-shadow:0 2px 6px rgba(0,0,0,.3); border:2px solid #fff; }
+.mpanel { display: none; padding: 14px 18px 20px; }
+.mpanel.on { display: block; flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.mlist { list-style: none; }
+.mlist li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--hairline); }
+.mlist li:first-child { border-top: none; }
+.mn { flex: 0 0 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 11.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; }
+.mt { flex: 0 0 44px; font-size: 13px; font-weight: 700; color: var(--ink-3); font-feature-settings: "tnum"; }
+.mg { flex: 1; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+body.map-open { overflow: hidden; }
+
+/* ═══════ 메모 ═══════ */
+.memo {
+  margin-top: 32px; border-radius: var(--r-lg); padding: 26px 22px;
+  background: linear-gradient(150deg, #3B2C6E 0%, #2B2056 55%, #1E1740 100%);
+  border: none; box-shadow: var(--sh-2);
+}
+.memo h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 16px; color: #fff; }
+.memo-row { display: flex; gap: 14px; padding: 11px 0; }
+.memo-row + .memo-row { border-top: 1px solid rgba(255,255,255,0.16); }
+.memo-row .k { flex: 0 0 62px; font-size: 13px; font-weight: 700; color: #FFB38A; padding-top: 1px; }
+.memo-row .v { flex: 1; font-size: 14.5px; color: rgba(255,255,255,0.92); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; margin-top: 26px; }
+.legend span { font-size: 11.5px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.footer { padding: 44px 24px 68px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+
+.to-top {
+  position: fixed; bottom: 20px; right: 20px; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--sky); color: #fff;
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(240,100,63,0.95); z-index: 50;
+  opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease; font-size: 15px;
+}
+.to-top.visible { opacity: 1; visibility: visible; }
+.to-map {
+  position: fixed; bottom: 74px; right: 20px; width: 44px; height: 44px;
+  border-radius: 50%; background: #fff; color: var(--sky-deep);
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(90,40,70,0.55); border: 1px solid var(--hairline); z-index: 50;
+}
+.to-map:active { background: #FFF3EA; }
+
+/* ═══════ LIGHTBOX ═══════ */
+.lb {
+  position: fixed; inset: 0; background: rgba(32, 20, 52, 0.62);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  z-index: 1000; display: none; align-items: flex-start; justify-content: center;
+  padding: 24px 16px; overflow-y: auto; opacity: 0; transition: opacity 0.24s ease;
+}
+.lb.show { display: flex; opacity: 1; }
+.lb-card { background: var(--canvas); border-radius: var(--r-lg); max-width: 460px; width: 100%; overflow: hidden; box-shadow: var(--sh-2); margin: auto; }
+.lb-visual { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(145deg, #8FDCF3 0%, #2FB0DC 55%, #14719E 100%); }
+.lb-visual.slim { aspect-ratio: auto; height: 72px; }
+.lb-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lb-visual img.hide { display: none; }
+.lb-x {
+  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: none;
+  border-radius: 50%; background: rgba(255,255,255,0.95); color: var(--ink);
+  font-family: var(--font); font-size: 15px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; z-index: 5;
+  -webkit-appearance: none; appearance: none;
+}
+.lb-body { padding: 22px; }
+.lb-title { font-size: 21px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 12px; }
+.lb-desc { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+.lb-addr { font-size: 12.5px; color: var(--ink-3); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.lb-addr.hide { display: none; }
+.lb-map {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 18px;
+  padding: 12px 20px; min-height: 44px; background: var(--sky); color: #fff;
+  border-radius: var(--r-pill); font-size: 15px; font-weight: 700; text-decoration: none;
+}
+.lb-map:active { background: var(--sky-deep); }
+body.lb-open { overflow: hidden; }
+
+@media (max-width: 400px) {
+  .hero h1 { font-size: 38px; letter-spacing: -1.5px; }
+  .pt .time { font-size: 26px; }
+  .arc { min-width: 66px; }
+  .day-title { font-size: 24px; }
+  .row { gap: 11px; }
+  .row .t { flex-basis: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ═══════ LA ═══════ */
+.day.d1 { --accent:#F0643F; --deep-a:#FF9A5E; --deep-b:#D9452E; }
+.day.d2 { --accent:#B8955A; --deep-a:#2A2A2A; --deep-b:#0E0E0E; }
+.day.d3 { --accent:#6E4FC4; --deep-a:#8C6CE0; --deep-b:#3E2A86; }
+.day.d4 { --accent:#1E86C8; --deep-a:#3BB0E6; --deep-b:#155E93; }
+.day.d5 { --accent:#2C3E73; --deep-a:#4B5E96; --deep-b:#1E2A52; }
+.day.d2 .day-head { border-bottom:3px solid #C9A86A; }
+.day.d2 .day-num { background:#C9A86A !important; color:#111 !important; }
+.pill.p1 { --pc:#F0643F; } .pill.p2 { --pc:#9A7B45; } .pill.p3 { --pc:#6E4FC4; } .pill.p4 { --pc:#1E86C8; } .pill.p5 { --pc:#2C3E73; }
+.daynav { gap:5px; } .pill { font-size:13px; padding:13px 2px; } .pill .d { display:block; margin:4px 0 0; font-size:11px; }
+.chip.game { background:#111; color:#E2C48A; }
+.f-coral  { --fill: linear-gradient(145deg, #FFD9C2 0%, #FF8F66 50%, #D9452E 100%); }
+.f-pink   { --fill: linear-gradient(145deg, #FFD6E4 0%, #F07AA0 50%, #B83466 100%); }
+.f-dusk   { --fill: linear-gradient(145deg, #F9B98A 0%, #C9558A 50%, #4A2C7A 100%); }
+.f-night  { --fill: linear-gradient(145deg, #6B5BC7 0%, #33266F 55%, #120C30 100%); }
+.f-ocean  { --fill: linear-gradient(145deg, #A9E2F7 0%, #3BA6DE 50%, #155E93 100%); }
+.f-gold   { --fill: linear-gradient(145deg, #3A3A3A 0%, #151515 60%, #000 100%); }
+.f-gold[data-fallback]::after { color:#E2C48A; }
+.f-palm   { --fill: linear-gradient(145deg, #FFE3B0 0%, #F2A65A 45%, #2F6F5E 100%); }
+.hero h1 em { background: linear-gradient(100deg, #F0643F 0%, #E2557A 55%, #7A4FD0 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero h1 .en { display:block; font-family:'DM Serif Display', serif; font-weight:400; font-style:italic; font-size:22px; letter-spacing:0; margin-top:6px; color:#C2452E; }
+.board::before { content:''; position:absolute; left:-40px; bottom:-60px; width:180px; height:180px; border-radius:50%; background:rgba(255,214,120,0.16); }
+.arc-line::after { background:#E5546F; }
+#intro { background: linear-gradient(180deg, #1d1446 0%, #4a2a7a 26%, #b8437a 52%, #f0784a 72%, #ffc06b 86%, #2a1846 86.2%, #1a1030 100%); }
+.intro-scene { position:absolute; inset:0; z-index:1; overflow:hidden; }
+.intro-sun { position:absolute; left:50%; bottom:14%; width:min(64vw,300px); aspect-ratio:1; transform:translateX(-50%); border-radius:50%;
+  background: linear-gradient(180deg, #ffe58a 0%, #ff9a5e 60%, #f2566e 100%); box-shadow:0 0 90px 30px rgba(255,150,90,.45);
+  -webkit-mask: linear-gradient(#000 52%, transparent 52%), repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 17px);
+  mask: linear-gradient(#000 52%, transparent 52%), repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 17px);
+  animation: sunRise 2.4s cubic-bezier(.16,1,.3,1) both; }
+@keyframes sunRise { from { transform:translate(-50%,40px); opacity:0; } to { transform:translate(-50%,0); opacity:1; } }
+.intro-palm { position:absolute; bottom:13.5%; fill:#140b26; }
+.intro-title { position:absolute; left:0; right:0; top:20vh; z-index:2; text-align:center; color:#fff; }
+.intro-title .k { font-family:'DM Serif Display', serif; font-style:italic; font-size:clamp(46px,14vw,72px); line-height:1; text-shadow:0 6px 30px rgba(40,10,60,.55);
+  opacity:0; animation: introUp 1.4s cubic-bezier(.16,1,.3,1) .3s forwards; }
+.intro-title .s { font-family:'Outfit', sans-serif; font-weight:300; font-size:12px; letter-spacing:6px; text-indent:6px; margin-top:12px; color:rgba(255,255,255,.85);
+  opacity:0; animation: introUp 1.4s cubic-bezier(.16,1,.3,1) .6s forwards; }
+.memo-row .k { flex-basis:70px; }
+.lb-visual { background: linear-gradient(145deg, #FFD9C2 0%, #F0643F 50%, #7A3FA0 100%); }
+/* ═══════ 정리: 차분한 톤 ═══════ */
+:root { --navy:#1F2340; --coral:#E8613C; --sand:#F3ECE4; --line:#ECE4DA; }
+html, body { background-color:#FBF8F4 !important; background-image:none !important; }
+.mesh { opacity:.55; }
+.eyebrow { color:var(--coral); }
+.hero h1 em { background:none; color:var(--navy); -webkit-text-fill-color:var(--navy); }
+.hero h1 .en { color:var(--coral); font-size:20px; }
+.hero-lead { color:#5A5C72 !important; }
+.hero-dates { background:#fff !important; border:1px solid var(--line); color:var(--navy); }
+.board, .board::before, .board::after { box-shadow:none; }
+.board { background:var(--navy) !important; }
+.board::before, .board::after { display:none; }
+.board .tag { background:var(--coral); color:#fff; }
+.board .tag.back { background:rgba(255,255,255,.14); color:#fff; }
+.arc-line::after { background:var(--navy); color:var(--coral); }
+.facts, .book { background:#fff !important; background-image:none !important; border:1px solid var(--line); box-shadow:none; }
+.fact + .fact { border-left-color:var(--line); }
+.book-kind { background:transparent !important; color:var(--coral) !important; border:1px solid var(--coral); padding:3px 9px; }
+.book-grid { border-color:var(--line); }
+.pill, .pill.p1, .pill.p2, .pill.p3, .pill.p4, .pill.p5 { --pc:var(--navy); background:#fff !important; border-color:var(--line); color:var(--navy); }
+.pill:active, .pill:hover { background:var(--navy) !important; color:#fff; }
+.day-card { background:#fff !important; border:1px solid var(--line); box-shadow:none; }
+.day.d1, .day.d3, .day.d4, .day.d5 { --deep-a:var(--navy); --deep-b:var(--navy); --accent:var(--coral); }
+.day.d2 { --deep-a:#121212; --deep-b:#121212; --accent:#B8955A; }
+.day-head { background:var(--deep-a) !important; background-image:none !important; box-shadow:none; }
+.day-head::after { display:none; }
+.day-num { background:rgba(255,255,255,.12) !important; }
+.day.d1 .day-num, .day.d3 .day-num, .day.d4 .day-num, .day.d5 .day-num { background:var(--coral) !important; }
+.daymap { background:transparent; border-color:rgba(255,255,255,.35); }
+.row + .row { border-top-color:var(--line); }
+.row .t { color:var(--coral) !important; }
+.chip, .chip.meal, .chip.spot, .chip.move, .chip.rest { background:transparent; color:#8A8AA3; border:1px solid var(--line); font-weight:600; }
+.chip.fly { background:var(--navy); color:#fff; border:0; }
+.chip.game { background:#121212; color:#E2C48A; border:0; }
+.shot { aspect-ratio:16 / 9; box-shadow:none; border:1px solid var(--line); }
+.shot[data-fallback]::after { background:var(--sand) !important; color:var(--navy) !important; text-shadow:none; font-size:15px; font-weight:700; padding:14px 16px; }
+.shot::before { background-color:rgba(31,35,64,.08); background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%231F2340' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
+.f-gold[data-fallback]::after { background:#121212 !important; color:#E2C48A !important; }
+.fly-strip { background:var(--navy) !important; box-shadow:none; }
+.memo { background:var(--navy) !important; background-image:none !important; box-shadow:none; }
+.memo-row .k { color:#F2A483 !important; }
+.legend i { opacity:.85; }
+.to-top { background:var(--navy); box-shadow:none; }
+.to-map { color:var(--navy); box-shadow:0 6px 16px -10px rgba(31,35,64,.5); }
+.lb-visual { background:var(--sand) !important; }
+.lb-map, .book-call { background:var(--coral); box-shadow:none; }
+.mapcard { background:#fff; } .mapx { background:var(--sand); }
+
+</style>
+</head>
+<body class="intro-on">
+
+<div id="intro">
+  <div class="intro-scene">
+    <div class="intro-sun"></div>
+    <svg class="intro-palm" style="left:-18px;width:150px" viewBox="0 0 140 300" aria-hidden="true"><path d="M70 300 C66 220 62 160 74 90" stroke="#140b26" stroke-width="9" fill="none"/><path d="M74 90 C40 70 10 80 0 100 C25 85 50 86 74 92Z M74 90 C55 55 25 45 8 50 C35 55 55 70 72 92Z M74 90 C80 50 100 30 120 28 C100 45 88 65 76 92Z M74 90 C110 70 135 80 140 100 C115 88 95 88 76 93Z M74 90 C100 100 115 125 112 145 C100 120 88 105 74 94Z M74 90 C50 105 38 130 42 150 C50 125 62 108 74 94Z"/></svg>
+    <svg class="intro-palm" style="right:-10px;width:115px;transform:scaleX(-1)" viewBox="0 0 140 300" aria-hidden="true"><path d="M70 300 C66 220 62 160 74 90" stroke="#140b26" stroke-width="9" fill="none"/><path d="M74 90 C40 70 10 80 0 100 C25 85 50 86 74 92Z M74 90 C55 55 25 45 8 50 C35 55 55 70 72 92Z M74 90 C80 50 100 30 120 28 C100 45 88 65 76 92Z M74 90 C110 70 135 80 140 100 C115 88 95 88 76 93Z M74 90 C100 100 115 125 112 145 C100 120 88 105 74 94Z M74 90 C50 105 38 130 42 150 C50 125 62 108 74 94Z"/></svg>
+    <svg class="intro-palm" style="right:22%;width:70px" viewBox="0 0 140 300" aria-hidden="true"><path d="M70 300 C66 220 62 160 74 90" stroke="#140b26" stroke-width="9" fill="none"/><path d="M74 90 C40 70 10 80 0 100 C25 85 50 86 74 92Z M74 90 C55 55 25 45 8 50 C35 55 55 70 72 92Z M74 90 C80 50 100 30 120 28 C100 45 88 65 76 92Z M74 90 C110 70 135 80 140 100 C115 88 95 88 76 93Z M74 90 C100 100 115 125 112 145 C100 120 88 105 74 94Z M74 90 C50 105 38 130 42 150 C50 125 62 108 74 94Z"/></svg>
+  </div>
+  <div class="intro-title"><div class="k">Los Angeles</div><div class="s">2027 / LAFC Trip</div></div>
+  <div class="intro-cta">
+    <div class="intro-mark">City of Angels</div>
+    <div class="intro-rule"></div>
+    <button class="intro-btn" type="button" onclick="startTrip()">Start
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="mesh" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="66"/></filter>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFF3EA" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#FFF3EA" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#blur)">
+      <ellipse cx="110" cy="80"  rx="220" ry="150" fill="#FFC9A8"/>
+      <ellipse cx="340" cy="40"  rx="200" ry="130" fill="#F9A8C4" opacity="0.75"/>
+      <ellipse cx="560" cy="110" rx="220" ry="150" fill="#FFB38A" opacity="0.8"/>
+      <ellipse cx="770" cy="60"  rx="190" ry="140" fill="#C9B6F2" opacity="0.7"/>
+      <ellipse cx="430" cy="220" rx="260" ry="120" fill="#FF8A65" opacity="0.35"/>
+    </g>
+    <rect x="0" y="0" width="800" height="520" fill="#FFFFFF" opacity="0.4"/>
+    <rect x="0" y="210" width="800" height="310" fill="url(#fade)"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="eyebrow">Los Angeles / 4 nights 6 days</div>
+    <h1><em>로스앤젤레스</em><span class="en">City of Angels</span></h1>
+    <p class="hero-lead">야자수 늘어선 대로와 태평양 노을.<br>그리고 손흥민의 LAFC 홈경기.</p>
+    <p class="hero-dates">2027.03.05 (금) — 2027.03.10 (수)</p>
+
+    <section class="board">
+      <div class="board-head">
+        <span class="label">Flights</span>
+        <span class="airline">에어프레미아 / Boeing 787-9</span>
+      </div>
+      <div class="leg">
+        <div class="leg-top"><span class="tag">가는편</span><span class="leg-date">3월 5일 (금)</span><span class="leg-dur">11시간</span></div>
+        <div class="leg-body">
+          <div class="pt"><div class="time">13:20</div><div class="code">ICN</div><div class="place">인천 T1</div></div>
+          <div class="arc"><div class="arc-line"></div><div class="no">YP101</div></div>
+          <div class="pt right"><div class="time">07:20</div><div class="code">LAX</div><div class="place">LA 국제공항 B</div></div>
+        </div>
+        <div class="leg-foot"><span>같은 날 오전 도착</span><i></i><span>날짜변경선 통과</span></div>
+      </div>
+      <div class="leg">
+        <div class="leg-top"><span class="tag back">오는편</span><span class="leg-date">3월 9일 (화)</span><span class="leg-dur">13시간 30분</span></div>
+        <div class="leg-body">
+          <div class="pt"><div class="time">09:50</div><div class="code">LAX</div><div class="place">LA 국제공항 B</div></div>
+          <div class="arc"><div class="arc-line"></div><div class="no">YP102</div></div>
+          <div class="pt right"><div class="time">16:20</div><div class="code">ICN</div><div class="place">인천 T1 (3/10 수)</div></div>
+        </div>
+        <div class="leg-foot"><span>다음 날 오후 도착</span><i></i><span>예약 전 시간 재확인</span></div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><div class="k">1달러</div><div class="v">약 1,350원</div></div>
+      <div class="fact"><div class="k">시차</div><div class="v">-17시간</div></div>
+      <div class="fact"><div class="k">일몰</div><div class="v">17:55</div></div>
+    </div>
+
+    <section class="books">
+      <div class="book">
+        <div class="book-top"><span class="book-kind">숙소</span><span class="book-name">Aventura Hotel</span></div>
+        <div class="book-desc">한인타운 / 3박 / 무료 주차</div>
+        <div class="book-grid">
+          <div><div class="k">체크인</div><div class="v">3/5 (금) 15:00</div></div>
+          <div><div class="k">체크아웃</div><div class="v">3/8 (월) 오전</div></div>
+        </div>
+        <div class="book-meta"><span>할리우드, 다운타운, LAFC 경기장 모두 차로 15~20분 거리입니다.</span></div>
+      </div>
+      <div class="book">
+        <div class="book-top"><span class="book-kind">숙소</span><span class="book-name">Sheraton Gateway LAX</span></div>
+        <div class="book-desc">공항 앞 / 1박 / 무료 공항 셔틀</div>
+        <div class="book-grid">
+          <div><div class="k">체크인</div><div class="v">3/8 (월) 19:30</div></div>
+          <div><div class="k">체크아웃</div><div class="v">3/9 (화) 06:30</div></div>
+        </div>
+        <div class="book-meta"><span>귀국 날 아침 공항까지 5분이라 여유 있게 출발할 수 있습니다.</span></div>
+      </div>
+      <div class="book">
+        <div class="book-top"><span class="book-kind">렌터카</span><span class="book-name">LAX 픽업 / 반납</span></div>
+        <div class="book-desc">중형 SUV 또는 동급 / 오토 / 우측통행</div>
+        <div class="book-grid">
+          <div><div class="k">대여</div><div class="v">3/7 (일) 09:00</div></div>
+          <div><div class="k">반납</div><div class="v">3/9 (화) 07:00</div></div>
+        </div>
+        <div class="book-meta">
+          <span><b>준비물</b> 여권 / 국내면허증 / 국제운전면허증 / 운전자 명의 실물 신용카드</span>
+          <span><b>주의</b> 차 안에 가방을 보이게 두지 말고 트렁크에 넣기</span>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-top"><span class="book-kind" style="background:#111;color:#E2C48A">경기</span><span class="book-name">LAFC vs 밴쿠버 화이트캡스</span></div>
+        <div class="book-desc">BMO 스타디움 / 2027 MLS 정규시즌 홈경기 / 2장</div>
+        <div class="book-grid">
+          <div><div class="k">날짜</div><div class="v">3/6 (토)</div></div>
+          <div><div class="k">킥오프</div><div class="v">19:00</div></div>
+        </div>
+        <div class="book-meta"><span><b>입장</b> 투명 가방만 반입 가능 / 생수 1병 반입 가능</span><span><b>티켓</b> 단일 경기 판매가 열리면 티켓마스터에서 구매</span></div>
+      </div>
+    </section>
+
+    <nav class="daynav">
+      <button class="pill p1" type="button" onclick="goDay('day1')">1일<span class="d">3/5</span></button>
+      <button class="pill p2" type="button" onclick="goDay('day2')">2일<span class="d">3/6</span></button>
+      <button class="pill p3" type="button" onclick="goDay('day3')">3일<span class="d">3/7</span></button>
+      <button class="pill p4" type="button" onclick="goDay('day4')">4일<span class="d">3/8</span></button>
+      <button class="pill p5" type="button" onclick="goDay('day5')">5일<span class="d">3/9</span></button>
+    </nav>
+  </div>
+</header>
+
+<audio id="bgm" loop preload="auto" playsinline style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<main class="wrap">
+<section class="day d1" id="day1">
+  <div class="day-card">
+    <div class="day-head">
+      <div class="day-num">Day 01</div>
+      <div class="day-title">3월 5일 <span class="dow">금</span></div>
+      <div class="day-theme">도착 / 리틀 도쿄 / 아트 디스트릭트</div>
+      <button class="daymap" type="button" onclick="openMap('1')">이 날 동선 지도 보기</button>
+    </div>
+    <div class="row">
+      <div class="t">06:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">인천공항 제1터미널</span></div>
+        <div class="note">에어프레미아 카운터 체크인</div>
+        <div class="shot f-dusk" data-no="01" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Incheon_International_Airport_Terminal_1_Departure.jpg/960px-Incheon_International_Airport_Terminal_1_Departure.jpg|images/01.jpg|images/01.jpeg|images/01.png|01.jpg" data-label="ICN Terminal 1"
+             data-desc="인천공항 제1여객터미널입니다. 에어프레미아는 T1에서 출발합니다. 미국행은 보안 검색이 한 번 더 있을 수 있어 여유 있게 도착하는 편이 좋습니다."
+             data-map="인천국제공항 제1여객터미널"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">13:20</div>
+      <div class="c">
+        <div class="row-head"><span class="chip fly">항공</span><span class="title">YP101 탑승</span></div>
+        <div class="fly-strip"><span class="code">ICN</span><span class="mid">13:20 ─── 07:20</span><span class="code">LAX</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">07:20</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">LAX 도착, 입국심사</span></div>
+        <div class="note">ESTA 승인 화면과 귀국 항공권, 숙소 예약 내역을 휴대폰에 저장</div>
+        <div class="sub">입국 목적은 Sightseeing, 기간은 5 days</div>
+        <div class="shot f-ocean" data-no="02" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Theme_Building%2C_Los_Angeles_International_Airport%2C_Los_Angeles%2C_California_%2814516663392%29.jpg/960px-The_Theme_Building%2C_Los_Angeles_International_Airport%2C_Los_Angeles%2C_California_%2814516663392%29.jpg|images/02.jpg|images/02.jpeg|images/02.png|02.jpg" data-label="LAX"
+             data-desc="로스앤젤레스 국제공항입니다. 입국심사 대기가 길 수 있어 한 시간 이상 걸릴 수 있습니다. 공항에서 우버를 타려면 LAX-it 승차장까지 셔틀로 이동해야 합니다."
+             data-map="Los Angeles International Airport"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">09:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip rest">휴식</span><span class="title">아벤투라 호텔 짐 맡기기</span></div>
+        <div class="note">체크인 전이라 짐만 먼저 맡기기</div>
+        <div class="sub">한인타운 / LAX에서 우버로 약 30분</div>
+        <div class="shot f-coral" data-no="03" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Wilshire_Blvd_in_Koreatown.jpg/960px-Wilshire_Blvd_in_Koreatown.jpg|images/03.jpg|images/03.jpeg|images/03.png|03.jpg" data-label="Aventura Hotel"
+             data-desc="한인타운에 있는 호텔입니다. 무료 주차가 되고 입구에 보안 요원이 있어 렌터카를 쓰는 일정에 편합니다."
+             data-map="Aventura Hotel Los Angeles"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">11:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip meal">식사</span><span class="title">리틀 도쿄 점심</span></div>
+        <div class="note">라멘, 우동, 스시 가게가 모여 있는 일본인 거리</div>
+        <div class="sub">다운타운 동쪽</div>
+        <div class="shot f-pink" data-no="04" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Japanese_Village_Plaza_Little_Tokyo_%2819948787091%29.jpg/960px-Japanese_Village_Plaza_Little_Tokyo_%2819948787091%29.jpg|images/04.jpg|images/04.jpeg|images/04.png|04.jpg" data-label="Little Tokyo"
+             data-desc="미국에서 가장 큰 일본인 거리 중 하나입니다. 라멘집과 디저트 가게가 많아 도착 첫날 가볍게 점심을 먹기 좋습니다."
+             data-map="Little Tokyo Los Angeles"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">13:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">아트 디스트릭트</span></div>
+        <div class="note">창고를 개조한 카페와 거리 벽화 산책</div>
+        <div class="sub">리틀 도쿄에서 도보 10분</div>
+        <div class="shot f-palm" data-no="05" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Art_District_in_Los_Angeles_2.jpg/960px-Art_District_in_Los_Angeles_2.jpg|images/05.jpg|images/05.jpeg|images/05.png|05.jpg" data-label="Arts District"
+             data-desc="오래된 창고를 개조한 카페, 양조장, 갤러리가 모인 동네입니다. 건물 외벽마다 대형 벽화가 있어 사진 찍기 좋습니다."
+             data-map="Arts District Los Angeles"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">15:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip rest">휴식</span><span class="title">호텔 체크인, 낮잠</span></div>
+        <div class="note">시차 적응을 위해 한두 시간 쉬기</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">18:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip meal">식사</span><span class="title">테슬라 다이너 저녁</span></div>
+        <div class="note">버거와 셰이크 / 대형 스크린과 우주선 같은 건물</div>
+        <div class="sub">할리우드 / 24시간 영업</div>
+        <div class="shot f-night" data-no="06" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Tesla_Diner_on_Connor_Caine.jpg/960px-Tesla_Diner_on_Connor_Caine.jpg|images/06.jpg|images/06.jpeg|images/06.png|06.jpg" data-label="Tesla Diner"
+             data-desc="테슬라가 만든 다이너입니다. 건물이 미래적인 디자인이고 대형 스크린에서 영상을 틀어 줍니다. 키오스크나 카운터에서 주문합니다."
+             data-map="Tesla Diner Hollywood"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day d2" id="day2">
+  <div class="day-card">
+    <div class="day-head">
+      <div class="day-num">Day 02</div>
+      <div class="day-title">3월 6일 <span class="dow">토</span></div>
+      <div class="day-theme">할리우드 / LAFC 홈경기 직관</div>
+      <button class="daymap" type="button" onclick="openMap('2')">이 날 동선 지도 보기</button>
+    </div>
+    <div class="row">
+      <div class="t">09:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">할리우드 사인 전망</span></div>
+        <div class="note">레이크 할리우드 파크에서 정면으로 보기</div>
+        <div class="sub">오전이 덜 붐비고 사진이 잘 나옴</div>
+        <div class="shot f-palm" data-no="07" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/960px-Hollywood_sign_%288485145044%29.jpg|images/07.jpg|images/07.jpeg|images/07.png|07.jpg" data-label="Hollywood Sign"
+             data-desc="할리우드 사인은 가까이 갈 수 없고 주변 공원에서 바라봅니다. 레이크 할리우드 파크가 사인을 정면으로 크게 볼 수 있는 곳입니다."
+             data-map="Lake Hollywood Park"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">11:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">TCL 차이니즈 극장 / 명예의 거리</span></div>
+        <div class="note">배우들의 손도장과 별 모양 이름판</div>
+        <div class="sub">할리우드 대로</div>
+        <div class="shot f-coral" data-no="08" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2013%2C_Hollywood_Boulevard%2C_TCL_Chinese_Theatre_-_panoramio.jpg/960px-2013%2C_Hollywood_Boulevard%2C_TCL_Chinese_Theatre_-_panoramio.jpg|images/08.jpg|images/08.jpeg|images/08.png|08.jpg" data-label="TCL Chinese Theatre"
+             data-desc="1927년에 문을 연 극장입니다. 앞마당에 배우들의 손도장과 발도장이 있고, 앞 거리 바닥에 명예의 거리 별이 이어집니다."
+             data-map="TCL Chinese Theatre"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">13:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">폴 스미스 핑크 월 / 멜로즈 거리</span></div>
+        <div class="note">분홍 벽 앞 사진 / 편집숍과 카페 구경</div>
+        <div class="sub">점심은 멜로즈 거리에서</div>
+        <div class="shot f-pink" data-no="09" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Floyds_Barber_Shop%2C_Melrose_Avenue_%285701969594%29.jpg/960px-Floyds_Barber_Shop%2C_Melrose_Avenue_%285701969594%29.jpg|images/09.jpg|images/09.jpeg|images/09.png|09.jpg" data-label="Paul Smith Pink Wall"
+             data-desc="멜로즈 거리의 폴 스미스 매장 외벽입니다. 온통 분홍색이라 LA 대표 사진 명소가 됐습니다. 주변 골목에도 예쁜 벽과 가게가 많습니다."
+             data-map="Paul Smith Pink Wall Melrose"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">16:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip rest">휴식</span><span class="title">호텔에서 쉬고 유니폼 갈아입기</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">18:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">BMO 스타디움 도착</span></div>
+        <div class="note">우버로 이동 / 경기장 주변이 막혀 일찍 출발</div>
+        <div class="sub">투명 가방만 반입 가능</div>
+        <div class="shot f-gold" data-no="10" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/BMO_Stadium_%28Los_Angeles%29.jpg/960px-BMO_Stadium_%28Los_Angeles%29.jpg|images/10.jpg|images/10.jpeg|images/10.png|10.jpg" data-label="BMO Stadium"
+             data-desc="LAFC의 홈구장입니다. 지붕이 좌석을 덮고 있어 햇빛과 비를 막아 줍니다. 엑스포지션 파크 안에 있어 주변에 박물관과 LA 메모리얼 콜리세움이 있습니다."
+             data-map="BMO Stadium"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">19:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip game">경기</span><span class="title">LAFC vs 밴쿠버 화이트캡스</span></div>
+        <div class="note">손흥민 직관 / 웜업부터 보기</div>
+        <div class="sub">2027 MLS 정규시즌 홈경기</div>
+        <div class="shot f-gold" data-no="11" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/LAFC_vs_Seattle_Sounders%2C_BMO_Stadium%2C_2024.jpg/960px-LAFC_vs_Seattle_Sounders%2C_BMO_Stadium%2C_2024.jpg|images/11.jpg|images/11.jpeg|images/11.png|11.jpg" data-label="LAFC vs Vancouver"
+             data-desc="손흥민 선수가 뛰는 LAFC의 홈경기입니다. 경기 시작 전 웜업 시간에 선수들을 가까이 볼 수 있습니다."
+             data-map="BMO Stadium"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day d3" id="day3">
+  <div class="day-card">
+    <div class="day-head">
+      <div class="day-num">Day 03</div>
+      <div class="day-title">3월 7일 <span class="dow">일</span></div>
+      <div class="day-theme">플리마켓 / 실버레이크 / 그리피스 야경</div>
+      <button class="daymap" type="button" onclick="openMap('3')">이 날 동선 지도 보기</button>
+    </div>
+    <div class="row">
+      <div class="t">09:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">렌터카 픽업</span></div>
+        <div class="note">오늘부터 렌터카로 이동</div>
+        <div class="sub">아벤투라 호텔 무료 주차</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">10:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">멜로즈 플리마켓</span></div>
+        <div class="note">빈티지 옷, 수공예품, 라이브 음악</div>
+        <div class="sub">일요일만 / 10:00~17:00 / 입장료 있음</div>
+        <div class="shot f-coral" data-no="12" data-fallback="true" data-srcs="https://upload.wikimedia.org/wikipedia/commons/1/1f/Shops_on_Melrose_Avenue_%28Fairfax_District%2C_Los_Angeles%29_%282006_%29.jpg|images/12.jpg|images/12.jpeg|images/12.png|12.jpg" data-label="Melrose Trading Post"
+             data-desc="페어팩스 고등학교 주차장에서 일요일마다 열리는 벼룩시장입니다. 빈티지 옷과 수공예품이 많고 흥정도 할 수 있습니다. 학교 뒤 주차장을 이용할 수 있습니다."
+             data-map="Melrose Trading Post"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">12:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip meal">식사</span><span class="title">더 그로브 점심</span></div>
+        <div class="note">야외 쇼핑몰 / 옆 파머스 마켓 푸드코트</div>
+        <div class="shot f-palm" data-no="13" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/THE_GROVE_Los_Angeles.jpg/960px-THE_GROVE_Los_Angeles.jpg|images/13.jpg|images/13.jpeg|images/13.png|13.jpg" data-label="The Grove"
+             data-desc="야외 쇼핑몰입니다. 바로 옆 오리지널 파머스 마켓에 다양한 음식점이 모여 있어 점심 먹기 좋습니다."
+             data-map="The Grove Los Angeles"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">14:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">라치몬트 빌리지</span></div>
+        <div class="note">작은 상점과 카페가 이어진 조용한 거리</div>
+        <div class="shot f-pink" data-no="14" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Larchmontsidewalk.jpg/960px-Larchmontsidewalk.jpg|images/14.jpg|images/14.jpeg|images/14.png|14.jpg" data-label="Larchmont Village"
+             data-desc="한적한 동네 상점가입니다. 카페와 베이커리, 작은 서점이 모여 있어 산책하며 쉬기 좋습니다."
+             data-map="Larchmont Village Los Angeles"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">16:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">실버레이크</span></div>
+        <div class="note">LA 힙스터 동네 / 카페와 편집숍</div>
+        <div class="shot f-dusk" data-no="15" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Silver_Lake_Reservoir.jpg/960px-Silver_Lake_Reservoir.jpg|images/15.jpg|images/15.jpeg|images/15.png|15.jpg" data-label="Silver Lake"
+             data-desc="젊은 예술가들이 많이 사는 동네입니다. 개성 있는 카페와 편집숍이 많고 저수지 주변 산책로가 있습니다."
+             data-map="Silver Lake Los Angeles"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">17:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">그리피스 천문대 일몰 / 야경</span></div>
+        <div class="note">LA 시내 야경과 할리우드 사인을 한 번에</div>
+        <div class="sub">무료 입장 / 월요일 휴관 / 주차 유료</div>
+        <div class="shot f-night" data-no="16" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Griffith_Observatory_-_Dusk.jpg/960px-Griffith_Observatory_-_Dusk.jpg|images/16.jpg|images/16.jpeg|images/16.png|16.jpg" data-label="Griffith Observatory"
+             data-desc="LA에서 야경이 가장 유명한 곳입니다. 해 질 무렵 도착하면 노을과 시내 불빛을 모두 볼 수 있습니다. 입장은 무료이고 플라네타리움 쇼는 유료입니다."
+             data-map="Griffith Observatory"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day d4" id="day4">
+  <div class="day-card">
+    <div class="day-head">
+      <div class="day-num">Day 04</div>
+      <div class="day-title">3월 8일 <span class="dow">월</span></div>
+      <div class="day-theme">소파이 스타디움 / COSM / 산타모니카</div>
+      <button class="daymap" type="button" onclick="openMap('4')">이 날 동선 지도 보기</button>
+    </div>
+    <div class="row">
+      <div class="t">09:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">아벤투라 체크아웃</span></div>
+        <div class="note">짐을 렌터카 트렁크에 싣고 출발</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">10:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">소파이 스타디움 투어</span></div>
+        <div class="note">NFL 램스와 차저스 홈구장 / 2026 월드컵 경기장</div>
+        <div class="sub">잉글우드 / 투어 사전 예약</div>
+        <div class="shot f-ocean" data-no="17" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/SoFi_Stadium_%2851126606022%29.jpg/960px-SoFi_Stadium_%2851126606022%29.jpg|images/17.jpg|images/17.jpeg|images/17.png|17.jpg" data-label="SoFi Stadium"
+             data-desc="세계에서 가장 비싼 경기장 중 하나로 꼽히는 곳입니다. 천장에 매달린 양면 대형 스크린이 유명하고, 투어로 라커룸과 필드 가까이 들어가 볼 수 있습니다."
+             data-map="SoFi Stadium"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">12:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">COSM 쇼 관람 / 점심</span></div>
+        <div class="note">대형 돔 스크린 몰입형 쇼 / 좌석에서 식사 주문</div>
+        <div class="sub">소파이 스타디움 바로 옆 / 쇼 시간 사전 예약</div>
+        <div class="shot f-night" data-no="18" data-fallback="true" data-srcs="images/18.jpg|images/18.jpeg|images/18.png|18.jpg" data-label="Cosm Los Angeles"
+             data-desc="지름 약 26m의 대형 LED 돔 안에서 스포츠 생중계와 공연, 영화를 보는 곳입니다. 헤드셋 없이 경기장 한가운데 앉은 느낌을 주고, 좌석마다 담당 서버가 있어 식사와 음료를 주문할 수 있습니다. 화면이 커서 어지러움을 잘 느끼면 조심하세요."
+             data-map="Cosm Los Angeles Inglewood"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">14:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip meal">식사</span><span class="title">베니스 운하 / 애벗 키니 카페</span></div>
+        <div class="note">운하를 따라 산책 / 애벗 키니 거리 카페</div>
+        <div class="shot f-palm" data-no="19" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Los_Angeles_-_Venice_Canal_Historic_District_01.jpg/960px-Los_Angeles_-_Venice_Canal_Historic_District_01.jpg|images/19.jpg|images/19.jpeg|images/19.png|19.jpg" data-label="Venice Canals"
+             data-desc="작은 운하와 다리 사이로 예쁜 집들이 이어진 조용한 동네입니다. 근처 애벗 키니 거리에 맛집과 카페가 많습니다."
+             data-map="Venice Canals"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">16:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip spot">관광</span><span class="title">산타모니카 피어 일몰</span></div>
+        <div class="note">관람차가 있는 해변 부두 / 루트 66의 끝</div>
+        <div class="sub">일몰 17:55 전후</div>
+        <div class="shot f-coral" data-no="20" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Santa_Monica_Pier_in_Los_Angeles.jpg/960px-Santa_Monica_Pier_in_Los_Angeles.jpg|images/20.jpg|images/20.jpeg|images/20.png|20.jpg" data-label="Santa Monica Pier"
+             data-desc="관람차와 놀이기구가 있는 바닷가 부두입니다. 미국 횡단 도로 루트 66의 끝 지점이고, 해 질 무렵 관람차에 불이 켜지는 풍경이 유명합니다."
+             data-map="Santa Monica Pier"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">19:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip rest">휴식</span><span class="title">쉐라톤 게이트웨이 체크인</span></div>
+        <div class="note">공항 앞 호텔 / 짐 정리</div>
+        <div class="shot f-ocean" data-no="21" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/LAX_Theme_Building_and_moon_from_northwest_2016-07-21.jpg/960px-LAX_Theme_Building_and_moon_from_northwest_2016-07-21.jpg|images/21.jpg|images/21.jpeg|images/21.png|21.jpg" data-label="Sheraton Gateway LAX"
+             data-desc="LAX 바로 앞 호텔입니다. 귀국 날 아침 공항까지 차로 5분이라 이른 출국에 편합니다."
+             data-map="Sheraton Gateway Los Angeles Hotel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="day d5" id="day5">
+  <div class="day-card">
+    <div class="day-head">
+      <div class="day-num">Day 05</div>
+      <div class="day-title">3월 9일 <span class="dow">화</span></div>
+      <div class="day-theme">귀국</div>
+      <button class="daymap" type="button" onclick="openMap('5')">이 날 동선 지도 보기</button>
+    </div>
+    <div class="row">
+      <div class="t">06:30</div>
+      <div class="c">
+        <div class="row-head"><span class="chip rest">휴식</span><span class="title">쉐라톤 체크아웃</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">07:00</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">렌터카 반납, 출국 수속</span></div>
+        <div class="note">LAX 렌터카 센터에서 반납 후 셔틀로 터미널 이동</div>
+        <div class="shot f-ocean" data-no="22" data-fallback="true" data-srcs="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/LAX_Rental_Car_Center_Exterior_1.jpg/960px-LAX_Rental_Car_Center_Exterior_1.jpg|images/22.jpg|images/22.jpeg|images/22.png|22.jpg" data-label="LAX Rental Car Center"
+             data-desc="LAX 렌터카 센터입니다. 반납 후 무료 셔틀로 터미널까지 이동합니다. 셔틀 시간을 생각해 여유 있게 반납하세요."
+             data-map="LAX Rental Car Center"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">09:50</div>
+      <div class="c">
+        <div class="row-head"><span class="chip fly">항공</span><span class="title">YP102 탑승</span></div>
+        <div class="fly-strip"><span class="code">LAX</span><span class="mid">09:50 ─── 16:20</span><span class="code">ICN</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="t">16:20</div>
+      <div class="c">
+        <div class="row-head"><span class="chip move">이동</span><span class="title">3/10 (수) 인천 도착</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="memo">
+  <h2>챙겨두면 좋은 것들</h2>
+  <div class="memo-row"><div class="k">ESTA</div><div class="v">출발 72시간 전까지 승인 상태를 다시 확인하세요. 승인 화면은 캡처해서 휴대폰에 저장해 두면 입국심사 때 편합니다.</div></div>
+  <div class="memo-row"><div class="k">입국심사</div><div class="v">질문에는 짧고 일관되게 답하세요. 목적은 Sightseeing, 기간은 5 days, 경기 티켓과 귀국 항공권을 바로 보여줄 수 있게 준비합니다.</div></div>
+  <div class="memo-row"><div class="k">팁</div><div class="v">식당 계산기에 25~35%가 먼저 뜨지만 15~20%가 보통입니다. 카운터 주문 가게는 팁을 안 줘도 됩니다.</div></div>
+  <div class="memo-row"><div class="k">렌터카</div><div class="v">빨간불에도 금지 표지판이 없으면 우회전할 수 있습니다. 차 안에 가방을 보이게 두면 유리창을 깨고 훔쳐 가는 일이 많아 짐은 꼭 트렁크에 넣으세요.</div></div>
+  <div class="memo-row"><div class="k">경기장</div><div class="v">BMO 스타디움은 투명 가방만 들어갈 수 있습니다. 경기 날은 주변이 많이 막혀 우버로 일찍 출발하는 편이 좋습니다.</div></div>
+  <div class="memo-row"><div class="k">날씨</div><div class="v">3월 초 LA는 낮 20도 안팎이지만 아침저녁은 10도 아래로 내려갑니다. 그리피스 천문대 야경과 경기 관람용 겉옷을 챙기세요.</div></div>
+  <div class="memo-row"><div class="k">세관</div><div class="v">고기 성분이 든 라면 수프나 육포는 반입이 안 됩니다. 컵라면은 챙기지 않는 편이 안전합니다.</div></div>
+</section>
+
+<div class="legend">
+  <span><i style="background:#E8613C"></i>일정 시간</span>
+  <span><i style="background:#1F2340"></i>항공</span>
+  <span><i style="background:#121212;outline:1px solid #C9A86A"></i>경기</span>
+</div>
+<p style="text-align:center;font-size:11px;color:#A3A0B5;margin-top:14px">사진: Wikimedia Commons (각 사진 작가 / CC 라이선스)</p>
+
+</main>
+
+<div class="mapmodal" id="mapModal" onclick="if(event.target===this)closeMap()">
+  <div class="mapcard">
+    <div class="maphead">
+      <div class="maptitle">날짜별 동선</div>
+      <button class="mapx" type="button" onclick="closeMap()" aria-label="닫기">✕</button>
+    </div>
+    <div class="mtabs"><button class="mtab" data-day="1" style="--mc:#F0643F" onclick="mapDay('1')">1일차<span>3/5</span></button><button class="mtab" data-day="2" style="--mc:#9A7B45" onclick="mapDay('2')">2일차<span>3/6</span></button><button class="mtab" data-day="3" style="--mc:#6E4FC4" onclick="mapDay('3')">3일차<span>3/7</span></button><button class="mtab" data-day="4" style="--mc:#1E86C8" onclick="mapDay('4')">4일차<span>3/8</span></button><button class="mtab" data-day="5" style="--mc:#2C3E73" onclick="mapDay('5')">5일차<span>3/9</span></button></div>
+    <div class="mframewrap"><div id="leafmap"></div><div id="mapnote">지도 배경이 안 뜨면 아래 목록의 장소를 눌러 구글 지도를 이용하세요. 핀과 경로는 그대로 표시됩니다.</div></div>
+    <div class="mpanel" data-day="1"><ol class="mlist"><li><span class="mn" style="background:#F0643F">1</span><span class="mt">07:20</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Los%20Angeles%20International%20Airport">LAX 공항</a></li><li><span class="mn" style="background:#F0643F">2</span><span class="mt">09:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aventura%20Hotel%20Los%20Angeles">아벤투라 호텔</a></li><li><span class="mn" style="background:#F0643F">3</span><span class="mt">11:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Little%20Tokyo%20Los%20Angeles">리틀 도쿄</a></li><li><span class="mn" style="background:#F0643F">4</span><span class="mt">13:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Arts%20District%20Los%20Angeles">아트 디스트릭트</a></li><li><span class="mn" style="background:#F0643F">5</span><span class="mt">15:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aventura%20Hotel%20Los%20Angeles">아벤투라 호텔</a></li><li><span class="mn" style="background:#F0643F">6</span><span class="mt">18:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tesla%20Diner%20Hollywood">테슬라 다이너</a></li></ol></div><div class="mpanel" data-day="2"><ol class="mlist"><li><span class="mn" style="background:#9A7B45">1</span><span class="mt">09:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lake%20Hollywood%20Park">레이크 할리우드 파크</a></li><li><span class="mn" style="background:#9A7B45">2</span><span class="mt">11:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=TCL%20Chinese%20Theatre">TCL 차이니즈 극장</a></li><li><span class="mn" style="background:#9A7B45">3</span><span class="mt">13:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Paul%20Smith%20Pink%20Wall%20Melrose">폴 스미스 핑크 월</a></li><li><span class="mn" style="background:#9A7B45">4</span><span class="mt">16:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aventura%20Hotel%20Los%20Angeles">아벤투라 호텔</a></li><li><span class="mn" style="background:#9A7B45">5</span><span class="mt">18:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BMO%20Stadium">BMO 스타디움</a></li></ol></div><div class="mpanel" data-day="3"><ol class="mlist"><li><span class="mn" style="background:#6E4FC4">1</span><span class="mt">10:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Melrose%20Trading%20Post">멜로즈 플리마켓</a></li><li><span class="mn" style="background:#6E4FC4">2</span><span class="mt">12:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The%20Grove%20Los%20Angeles">더 그로브</a></li><li><span class="mn" style="background:#6E4FC4">3</span><span class="mt">14:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Larchmont%20Village%20Los%20Angeles">라치몬트 빌리지</a></li><li><span class="mn" style="background:#6E4FC4">4</span><span class="mt">16:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Silver%20Lake%20Los%20Angeles">실버레이크</a></li><li><span class="mn" style="background:#6E4FC4">5</span><span class="mt">17:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Griffith%20Observatory">그리피스 천문대</a></li></ol></div><div class="mpanel" data-day="4"><ol class="mlist"><li><span class="mn" style="background:#1E86C8">1</span><span class="mt">09:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aventura%20Hotel%20Los%20Angeles">아벤투라 호텔</a></li><li><span class="mn" style="background:#1E86C8">2</span><span class="mt">10:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SoFi%20Stadium">소파이 스타디움</a></li><li><span class="mn" style="background:#1E86C8">3</span><span class="mt">12:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cosm%20Los%20Angeles%20Inglewood">COSM</a></li><li><span class="mn" style="background:#1E86C8">4</span><span class="mt">14:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Venice%20Canals">베니스 운하</a></li><li><span class="mn" style="background:#1E86C8">5</span><span class="mt">16:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Santa%20Monica%20Pier">산타모니카 피어</a></li><li><span class="mn" style="background:#1E86C8">6</span><span class="mt">19:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sheraton%20Gateway%20Los%20Angeles%20Hotel">쉐라톤 게이트웨이</a></li></ol></div><div class="mpanel" data-day="5"><ol class="mlist"><li><span class="mn" style="background:#2C3E73">1</span><span class="mt">06:30</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sheraton%20Gateway%20Los%20Angeles%20Hotel">쉐라톤 게이트웨이</a></li><li><span class="mn" style="background:#2C3E73">2</span><span class="mt">07:00</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=LAX%20Rental%20Car%20Center">LAX 렌터카 센터</a></li><li><span class="mn" style="background:#2C3E73">3</span><span class="mt">09:50</span><a class="mg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Los%20Angeles%20International%20Airport">LAX 공항</a></li></ol></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <div class="lb-card">
+    <div class="lb-visual" id="lb-visual">
+      <button class="lb-x" type="button" onclick="closeLb()" aria-label="닫기">✕</button>
+      <img id="lb-img" alt="">
+    </div>
+    <div class="lb-body">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+      <div class="lb-addr" id="lb-addr"></div>
+      <a class="lb-map" id="lb-map" target="_blank" rel="noopener">구글 지도에서 열기</a>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="to-map" aria-label="동선 지도" onclick="event.preventDefault();openMap('1')">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 8 3 16 6 23 3 23 18 16 21 8 18 1 21 1 6"/><line x1="8" y1="3" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="21"/></svg>
+</a>
+<a href="#" class="to-top" id="toTop" aria-label="맨 위로">↑</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+function goDay(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* BGM : START에서 무음 재생 시작 → 스크롤하면 볼륨을 올림 */
+function armBgm() {
+  const audio = document.getElementById('bgm');
+  if (!audio || window.__bgmArmed) return;
+  window.__bgmArmed = true;
+  let up = false;
+  const events = ['scroll', 'wheel', 'touchmove', 'touchend', 'keydown'];
+  function remove() { events.forEach(ev => window.removeEventListener(ev, rise)); }
+  function rise() {
+    if (up) return;
+    up = true;
+    if (audio.paused) { audio.play().catch(() => {}); }
+    audio.volume = 0.7;
+    remove();
+  }
+  // START 를 누른 그 탭/클릭이 곧바로 볼륨을 올리지 않도록 잠깐 뒤에 연결
+  setTimeout(() => { events.forEach(ev => window.addEventListener(ev, rise, { passive: true })); }, 900);
+  window.__bgmRise = rise;
+}
+
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 600) toTop.classList.add('visible');
+  else toTop.classList.remove('visible');
+});
+toTop.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* 대표 사진 : images/ 폴더의 사진을 순서대로 시도 */
+(function () {
+  function attach(shot, urls, i) {
+    if (i >= urls.length) return;
+    const img = document.createElement('img');
+    img.className = 'wm';
+    img.alt = shot.dataset.label || '';
+    img.decoding = 'async';
+    img.onload = () => {
+      shot.removeAttribute('data-fallback');
+      shot.querySelectorAll('img').forEach(o => { if (o !== img) o.remove(); });
+    };
+    img.onerror = () => { img.remove(); attach(shot, urls, i + 1); };
+    shot.insertBefore(img, shot.firstChild);
+    img.src = urls[i];
+  }
+  const run = () => document.querySelectorAll('.shot[data-srcs]').forEach(shot => {
+    attach(shot, shot.dataset.srcs.split('|').filter(Boolean), 0);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
+
+
+
+
+
+
+
+
+
+/* 인트로 */
+function startTrip() {
+  var intro = document.getElementById('intro');
+  if (!intro || intro.classList.contains('exit')) return;
+  // 버튼을 누른 이 순간(사용자 제스처) 안에서 재생을 시작한다
+  var iv = document.getElementById('introVideo');
+  if (iv) { iv.muted = true; }
+  var a = document.getElementById('bgm');
+  if (a) {
+    a.volume = 0;
+    // 버튼을 누른 제스처 안에서 재생은 시작하되(무음), 소리는 0.8초 뒤부터 천천히 올린다
+    a.play().then(function () {
+      // 인트로가 사라진 뒤 곧바로, 페이드 없이 바로 음량 적용
+      setTimeout(function () { a.volume = 0.7; }, 1500);
+    }).catch(function () { if (typeof armBgm === 'function') armBgm(); });
+  }
+  intro.classList.add('exit');
+  document.body.classList.remove('intro-on');
+  setTimeout(function () {
+    var v = document.getElementById('introVideo');
+    if (v) { try { v.pause(); } catch (e) {} }
+    if (intro.parentNode) intro.parentNode.removeChild(intro);
+  }, 1400);
+}
+
+/* 동선 지도 모달 */
+const ROUTE_DATA = {"1": {"color": "#F0643F", "stops": [{"t": "07:20", "n": "LAX 공항", "lat": 33.9422, "lon": -118.4036}, {"t": "09:30", "n": "아벤투라 호텔", "lat": 34.0521, "lon": -118.2975}, {"t": "11:00", "n": "리틀 도쿄", "lat": 34.0523, "lon": -118.2395}, {"t": "13:00", "n": "아트 디스트릭트", "lat": 34.0419, "lon": -118.2326}, {"t": "15:00", "n": "아벤투라 호텔", "lat": 34.0521, "lon": -118.2975}, {"t": "18:30", "n": "테슬라 다이너", "lat": 34.0909, "lon": -118.3419}]}, "2": {"color": "#9A7B45", "stops": [{"t": "09:00", "n": "레이크 할리우드 파크", "lat": 34.127, "lon": -118.3283}, {"t": "11:00", "n": "TCL 차이니즈 극장", "lat": 34.102, "lon": -118.341}, {"t": "13:30", "n": "폴 스미스 핑크 월", "lat": 34.084, "lon": -118.369}, {"t": "16:30", "n": "아벤투라 호텔", "lat": 34.0521, "lon": -118.2975}, {"t": "18:00", "n": "BMO 스타디움", "lat": 34.0128, "lon": -118.2841}]}, "3": {"color": "#6E4FC4", "stops": [{"t": "10:00", "n": "멜로즈 플리마켓", "lat": 34.0834, "lon": -118.3595}, {"t": "12:30", "n": "더 그로브", "lat": 34.0719, "lon": -118.3575}, {"t": "14:30", "n": "라치몬트 빌리지", "lat": 34.0817, "lon": -118.3135}, {"t": "16:00", "n": "실버레이크", "lat": 34.0829, "lon": -118.2733}, {"t": "17:30", "n": "그리피스 천문대", "lat": 34.1184, "lon": -118.3004}]}, "4": {"color": "#1E86C8", "stops": [{"t": "09:00", "n": "아벤투라 호텔", "lat": 34.0521, "lon": -118.2975}, {"t": "10:00", "n": "소파이 스타디움", "lat": 33.9535, "lon": -118.339}, {"t": "12:00", "n": "COSM", "lat": 33.9473, "lon": -118.3405}, {"t": "14:00", "n": "베니스 운하", "lat": 33.9834, "lon": -118.4676}, {"t": "16:00", "n": "산타모니카 피어", "lat": 34.0083, "lon": -118.4988}, {"t": "19:30", "n": "쉐라톤 게이트웨이", "lat": 33.9464, "lon": -118.3907}]}, "5": {"color": "#2C3E73", "stops": [{"t": "06:30", "n": "쉐라톤 게이트웨이", "lat": 33.9464, "lon": -118.3907}, {"t": "07:00", "n": "LAX 렌터카 센터", "lat": 33.9475, "lon": -118.383}, {"t": "09:50", "n": "LAX 공항", "lat": 33.9422, "lon": -118.4036}]}};
+let _map = null, _layer = null;
+
+function drawDay(k) {
+  const day = ROUTE_DATA[k];
+  if (!day || !window.L) return;
+  if (!_map) {
+    _map = L.map('leafmap', { zoomControl: true, attributionControl: true });
+    const SRC = [
+      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap'],
+      ['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', '&copy; OpenStreetMap, &copy; CARTO'],
+      ['https://tile.opentopomap.org/{z}/{x}/{y}.png', '&copy; OpenTopoMap']
+    ];
+    let si = 0, tl = null;
+    function useTiles(i) {
+      if (tl) _map.removeLayer(tl);
+      let err = 0;
+      tl = L.tileLayer(SRC[i][0], { maxZoom: 18, attribution: SRC[i][1] });
+      tl.on('tileerror', () => {
+        err++;
+        if (err > 4 && i + 1 < SRC.length) { err = -9999; useTiles(i + 1); }
+        else if (err > 4) { const n = document.getElementById('mapnote'); if (n) n.style.display = 'block'; }
+      });
+      tl.addTo(_map);
+    }
+    useTiles(si);
+  }
+  if (_layer) { _map.removeLayer(_layer); }
+  _layer = L.layerGroup().addTo(_map);
+  const pts = day.stops.map(s => [s.lat, s.lon]);
+  L.polyline(pts, { color: day.color, weight: 4, opacity: 0.55, dashArray: '8 8' }).addTo(_layer);
+  day.stops.forEach((s, i) => {
+    L.marker([s.lat, s.lon], {
+      icon: L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13],
+        html: '<div class="pinno" style="background:' + day.color + '">' + (i + 1) + '</div>' })
+    }).addTo(_layer).bindPopup('<b>' + s.t + '</b> ' + s.n);
+  });
+  _map.fitBounds(L.latLngBounds(pts).pad(0.18));
+  setTimeout(() => _map.invalidateSize(), 120);
+
+  // 실제 도로 경로 (되면 덮어쓰기)
+  const coords = day.stops.map(s => s.lon + ',' + s.lat).join(';');
+  fetch('https://router.project-osrm.org/route/v1/driving/' + coords + '?overview=full&geometries=geojson')
+    .then(r => r.json()).then(j => {
+      if (!j.routes || !j.routes[0]) return;
+      const line = j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+      L.polyline(line, { color: day.color, weight: 5, opacity: 0.95 }).addTo(_layer);
+    }).catch(() => {});
+}
+
+function mapDay(k) {
+  document.querySelectorAll('.mpanel').forEach(p => p.classList.toggle('on', p.dataset.day === k));
+  document.querySelectorAll('.mtab').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === k ? 'true' : 'false'));
+  drawDay(k);
+}
+function openMap(k) {
+  document.getElementById('mapModal').classList.add('show');
+  document.body.classList.add('map-open');
+  mapDay(k || '1');
+}
+function closeMap() {
+  document.getElementById('mapModal').classList.remove('show');
+  document.body.classList.remove('map-open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMap(); });
+
+/* 상세 팝업 */
+function openLb(shot) {
+  try {
+    const c = shot.closest('.c');
+    if (!c) return;
+    const imgEl = shot.querySelector('img');
+    const src = (imgEl && imgEl.style.display !== 'none') ? imgEl.src : '';
+    const titleEl = c.querySelector('.title');
+    const noteEl = c.querySelector('.note');
+    const subEl = c.querySelector('.sub');
+    const title = ((titleEl && titleEl.textContent) || shot.dataset.label || '').trim();
+    const desc = (shot.dataset.desc || (noteEl && noteEl.textContent) || '').trim();
+    const addr = ((subEl && subEl.textContent) || '').trim();
+    const q = (shot.dataset.map || shot.dataset.label || title || '').trim();
+
+    const img = document.getElementById('lb-img');
+    const visual = document.getElementById('lb-visual');
+    if (src) {
+      img.src = src; img.alt = title;
+      img.classList.remove('hide'); visual.classList.remove('slim');
+    } else {
+      img.removeAttribute('src'); img.classList.add('hide'); visual.classList.add('slim');
+    }
+    document.getElementById('lb-title').textContent = title;
+    document.getElementById('lb-desc').textContent = desc;
+    const addrEl = document.getElementById('lb-addr');
+    if (addr) { addrEl.textContent = addr; addrEl.classList.remove('hide'); }
+    else { addrEl.classList.add('hide'); }
+    const btn = document.getElementById('lb-map');
+    const blog = (shot.dataset.blog || '').trim();
+    if (blog) {
+      btn.href = blog;
+      btn.textContent = '블로그 후기 보기';
+    } else {
+      btn.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+      btn.textContent = '구글 지도에서 열기';
+    }
+
+    document.getElementById('lb').classList.add('show');
+    document.body.classList.add('lb-open');
+  } catch (e) {}
+}
+function closeLb() {
+  document.getElementById('lb').classList.remove('show');
+  document.body.classList.remove('lb-open');
+}
+(function () {
+  const attach = () => {
+    document.querySelectorAll('.shot').forEach(el => {
+      if (el.dataset.bound) return;
+      el.dataset.bound = '1';
+      el.addEventListener('click', () => openLb(el));
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach);
+  else attach();
+})();
+</script>
+</body>
+</html>
