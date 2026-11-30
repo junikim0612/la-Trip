@@ -14,12 +14,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="LA 여행 일정">
 <meta property="og:description" content="2027.03.05(금) — 03.10(수) / 4박 6일 / LAFC 직관">
-<!-- v14 -->
+<!-- v15 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root {
   color-scheme: light only;
@@ -675,7 +676,7 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
 .chip, .chip.meal, .chip.spot, .chip.move, .chip.rest { background:transparent; color:#8A8AA3; border:1px solid var(--line); font-weight:600; }
 .chip.fly { background:var(--navy); color:#fff; border:0; }
 .chip.game { background:#121212; color:#E2C48A; border:0; }
-.shot { aspect-ratio:16 / 9; box-shadow:none; border:1px solid var(--line); }
+.shot { aspect-ratio:4 / 3; box-shadow:none; border:1px solid var(--line); }
 .shot[data-fallback]::after { background:var(--sand) !important; color:var(--navy) !important; text-shadow:none; font-size:15px; font-weight:700; padding:14px 16px; }
 .shot::before { background-color:rgba(31,35,64,.08); background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%231F2340' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
 .f-gold[data-fallback]::after { background:#121212 !important; color:#E2C48A !important; }
@@ -1202,6 +1203,8 @@ html, body { background-color:#FBF8F4 !important; background-image:none !importa
 <a href="#" class="to-top" id="toTop" aria-label="맨 위로">↑</a>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script>
 function goDay(id) {
   const el = document.getElementById(id);
@@ -1322,7 +1325,14 @@ function drawDay(k) {
       });
       tl.addTo(_map);
     }
-    useTiles(si);
+    var vec = false;
+    try {
+      if (L.maplibreGL && window.maplibregl && maplibregl.supported && maplibregl.supported()) {
+        L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '&copy; OpenFreeMap &copy; OpenStreetMap' }).addTo(_map);
+        vec = true;
+      }
+    } catch (e) { vec = false; }
+    if (!vec) useTiles(si);
   }
   if (_layer) { _map.removeLayer(_layer); }
   _layer = L.layerGroup().addTo(_map);
